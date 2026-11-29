@@ -565,6 +565,79 @@ body {
     100% { opacity: 1; box-shadow: 0 0 20px rgba(255,51,51,0.6); }
 }
 
+/* ========================================================= */
+/* RESPONSIVE ANPASSUNG FÜR PC, TABLET UND HANDY             */
+/* ========================================================= */
+#menu-step-1 {
+    width: 100%;
+    max-width: 1200px !important;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.game-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    width: 100%;
+    flex-grow: 1;
+    max-height: 68vh;
+}
+
+.game-card-btn {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    min-height: 150px;
+    padding: 25px 15px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-card-btn:hover {
+    transform: translateY(-4px);
+}
+
+/* Tablet-Ansicht (2 Spalten nebeneinander) */
+@media (max-width: 950px) {
+    .game-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-height: none;
+        gap: 15px;
+    }
+    .game-card-btn {
+        min-height: 130px;
+        padding: 20px 12px !important;
+    }
+}
+
+/* Handy-Ansicht (1 Spalte untereinander, kompakte Kopfzeile) */
+@media (max-width: 600px) {
+    .game-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .game-card-btn {
+        min-height: 95px;
+        padding: 15px 10px !important;
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 15px;
+    }
+    .game-card-btn i {
+        margin-bottom: 0 !important;
+        font-size: 28px !important;
+        width: 40px;
+        text-align: center;
+    }
+    .game-card-btn span:first-of-type {
+        font-size: 18px !important;
+    }
+}
 
 
 </style>
@@ -610,94 +683,89 @@ body {
 <!-- NEUE VOLLBILD-LOBBY MIT SEITEN-NAVIGATION -->
 <div id="main-dashboard" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 13, 26, 0.97); backdrop-filter: blur(12px); z-index: 900; overflow-y: auto; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center;">
     
-    <!-- KOPFZEILE MIT TITEL & BLUETOOTH -->
+
+
+
+    <!-- KOPFZEILE MIT ZAHNRAD, TITEL, KASSE, ANLEITUNG & BLUETOOTH -->
     <div style="width: 100%; max-width: 1000px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(0, 240, 255, 0.3); padding-bottom: 15px; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
-        <div>
-            <span class="blink-neon" style="font-family: 'Orbitron', sans-serif; font-size: 28px; letter-spacing: 2px;">GRANBOARD 3D PRO</span>
-            <span style="font-family: 'Orbitron', sans-serif; font-size: 13px; color: var(--accent-gold); margin-left: 8px; letter-spacing: 2px;">BY ROSI</span>
+        
+        <!-- LINKS: ZAHNRAD-BUTTON + ÜBERSCHRIFT -->
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <button type="button" onclick="openSettingsModal()" title="Stammspieler & Verlauf" style="width: auto; margin: 0; background: rgba(0, 240, 255, 0.12); border: 2px solid var(--accent-cyan); color: var(--accent-cyan); font-size: 20px; padding: 10px 14px; border-radius: 10px; cursor: pointer; box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);">
+                <i class="fas fa-cog"></i>
+
+            </button>
+            <div>
+                <span class="blink-neon" style="font-family: 'Orbitron', sans-serif; font-size: 26px; letter-spacing: 2px;">GRANBOARD 3D PRO</span>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 13px; color: var(--accent-gold); margin-left: 8px; letter-spacing: 2px;">BY ROSI</span>
+            </div>
         </div>
 
-
-
-
-        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-            <button type="button" onclick="openHelpModal()" style="width: auto; margin: 0; background: rgba(255, 170, 0, 0.15); border: 2px solid var(--accent-gold); color: var(--accent-gold); font-size: 14px; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-weight: 900; box-shadow: 0 0 15px rgba(255, 170, 0, 0.2);">
+        <!-- RECHTS: KASSE + ANLEITUNG + BLUETOOTH -->
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button type="button" onclick="zeigeKassenAbrechnung()" style="width: auto; margin: 0; background: linear-gradient(135deg, #ffaa00 0%, #ff5500 100%); border: none; color: #000; font-size: 13px; padding: 11px 16px; border-radius: 8px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-weight: 900; box-shadow: 0 0 15px rgba(255, 170, 0, 0.3);">
+                <i class="fa-solid fa-coins"></i> KASSE
+            </button>
+            <button type="button" onclick="openHelpModal()" style="width: auto; margin: 0; background: rgba(255, 170, 0, 0.15); border: 2px solid var(--accent-gold); color: var(--accent-gold); font-size: 13px; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-weight: 900; box-shadow: 0 0 15px rgba(255, 170, 0, 0.2);">
                 <i class="fa-solid fa-circle-question"></i> ANLEITUNG
             </button>
-            <button id="btnConnect" style="width: auto; margin: 0; background: rgba(0, 85, 255, 0.25); border: 2px solid #00d2ff; color: #00d2ff; font-size: 14px; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-weight: 900; box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);">
+            <button id="btnConnect" style="width: auto; margin: 0; background: rgba(0, 85, 255, 0.25); border: 2px solid #00d2ff; color: #00d2ff; font-size: 13px; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-weight: 900; box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);">
                 <i class="fa-brands fa-bluetooth-b"></i> CONNECT BT
             </button>
         </div>
 
     </div>
 
+
     <!-- SEITE 1: HAUPTMENÜ (DIE 4 GROSSEN SPIELE) -->
     <div id="menu-step-1" style="width: 100%; max-width: 1000px; display: flex; flex-direction: column; gap: 25px;">
         
         <h2 style="text-align: center; color: var(--accent-gold); font-size: 20px; letter-spacing: 2px; margin: 0;">WÄHLE DEIN SPIEL</h2>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+
+
+        <div class="game-cards-grid">
             
-            <button type="button" onclick="selectMainCategory('x01')" style="background: linear-gradient(135deg, rgba(0,240,255,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-cyan); color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(0,240,255,0.2); margin: 0;">
-                <i class="fa-solid fa-bullseye" style="font-size: 36px; color: var(--accent-cyan); margin-bottom: 12px; display: block;"></i>
+            <button type="button" class="game-card-btn" onclick="selectMainCategory('x01')" style="background: linear-gradient(135deg, rgba(0,240,255,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-cyan); color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(0,240,255,0.2); margin: 0;">
+                <i class="fas fa-bullseye" style="font-size: 36px; color: var(--accent-cyan); margin-bottom: 12px; display: block;"></i>
                 <span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-cyan);">X01 EINZEL</span>
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">301 • 501 • 701 • 1001</span>
             </button>
 
-            <button type="button" onclick="selectMainCategory('x01_teams')" style="background: linear-gradient(135deg, rgba(57,255,20,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-green); color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(57,255,20,0.2); margin: 0;">
-                <i class="fa-solid fa-users" style="font-size: 36px; color: var(--accent-green); margin-bottom: 12px; display: block;"></i>
+            <button type="button" class="game-card-btn" onclick="selectMainCategory('x01_teams')" style="background: linear-gradient(135deg, rgba(57,255,20,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-green); color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(57,255,20,0.2); margin: 0;">
+                <i class="fas fa-users" style="font-size: 36px; color: var(--accent-green); margin-bottom: 12px; display: block;"></i>
                 <span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-green);">X01 DOPPEL / TEAM</span>
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Team-Modus mit Auscheck-Sperre</span>
             </button>
 
-            <button type="button" onclick="selectMainCategory('cricket')" style="background: linear-gradient(135deg, rgba(255,0,85,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #ff0055; color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,0,85,0.2); margin: 0;">
-                <i class="fa-solid fa-crosshairs" style="font-size: 36px; color: #ff0055; margin-bottom: 12px; display: block;"></i>
+            <button type="button" class="game-card-btn" onclick="selectMainCategory('cricket')" style="background: linear-gradient(135deg, rgba(255,0,85,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #ff0055; color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,0,85,0.2); margin: 0;">
+                <i class="fas fa-crosshairs" style="font-size: 36px; color: #ff0055; margin-bottom: 12px; display: block;"></i>
                 <span style="font-size: 22px; font-weight: 900; display: block; color: #ff0055;">CRICKET</span>
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Klassik (15-Bull) & Maxi (10-Bull)</span>
             </button>
 
-            <button type="button" onclick="selectMainCategory('split')" style="background: linear-gradient(135deg, rgba(255,170,0,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-gold); color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,170,0,0.2); margin: 0;">
-                <i class="fa-solid fa-bolt" style="font-size: 36px; color: var(--accent-gold); margin-bottom: 12px; display: block;"></i>
+            <button type="button" class="game-card-btn" onclick="selectMainCategory('split')" style="background: linear-gradient(135deg, rgba(255,170,0,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-gold); color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,170,0,0.2); margin: 0;">
+                <i class="fas fa-bolt" style="font-size: 36px; color: var(--accent-gold); margin-bottom: 12px; display: block;"></i>
                 <span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-gold);">SPLIT SCORE</span>
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Ab 12 oder Ab 15 (Halbierung bei Fehlwurf)</span>
             </button>
 
-            <button type="button" onclick="selectMainCategory('shanghai')" style="background: linear-gradient(135deg, rgba(176,38,255,0.18) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #b026ff; color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(176,38,255,0.25); margin: 0;">
-                <i class="fa-solid fa-crown" style="font-size: 36px; color: #b026ff; margin-bottom: 12px; display: block;"></i>
+            <button type="button" class="game-card-btn" onclick="selectMainCategory('shanghai')" style="background: linear-gradient(135deg, rgba(176,38,255,0.18) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #b026ff; color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(176,38,255,0.25); margin: 0;">
+                <i class="fas fa-crown" style="font-size: 36px; color: #b026ff; margin-bottom: 12px; display: block;"></i>
                 <span style="font-size: 22px; font-weight: 900; display: block; color: #b026ff;">SHANGHAI</span>
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">1–7, 1–15 oder 1–20 (S+D+T = Sofortsieg!)</span>
             </button>
-                       <button type="button" onclick="selectMainCategory('rugby')" style="background: linear-gradient(135deg, rgba(255,102,0,0.18) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #ff6600; color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,102,0,0.25); margin: 0;">
-                <i class="fa-solid fa-football" style="font-size: 36px; color: #ff6600; margin-bottom: 12px; display: block;"></i>
+
+            <button type="button" class="game-card-btn" onclick="selectMainCategory('rugby')" style="background: linear-gradient(135deg, rgba(255,102,0,0.18) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #ff6600; color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,102,0,0.25); margin: 0;">
+                <i class="fas fa-football-ball" style="font-size: 36px; color: #ff6600; margin-bottom: 12px; display: block;"></i>
                 <span style="font-size: 22px; font-weight: 900; display: block; color: #ff6600;">HIGH FLYER</span>
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Bull = Ball klauen • Jedes Triple = 7 Pkt!</span>
             </button>
 
-
-
-
-
         </div>
 
-        <!-- UNTERER BEREICH: KASSE & STAMMSPIELER -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 10px;">
-            <div class="section-box" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                    <div class="section-title" style="font-size: 16px;"><i class="fa-solid fa-cash-register"></i> Kasse & Verlauf</div>
-                    <div id="history-log" style="font-family: monospace; font-size: 12px; overflow-y: auto; background: #07090f; padding: 10px; border-radius: 6px; height: 80px; color: #777; margin-bottom: 15px;">
-                        Bereit zum Start...
-                    </div>
-                </div>
-                <button type="button" onclick="zeigeKassenAbrechnung()" style="width: 100%; background: linear-gradient(135deg, #ffaa00 0%, #ff5500 100%); color: #000; font-weight: bold; padding: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 14px; border: none; border-radius: 8px; margin: 0;">
-                    <i class="fa-solid fa-coins"></i> KASSEN-ABRECHNUNG ÖFFNEN
-                </button>
-            </div>
 
-            <div class="section-box" style="padding: 20px;">
-                <div class="section-title" style="font-size: 16px;"><i class="fa-solid fa-address-book"></i> Stammspieler-Datenbank</div>
-                <textarea id="player-database-input" oninput="speichereSpielerAusTexteingabe()" placeholder="Ein Name pro Zeile..." style="width: 100%; height: 125px; background: #111424; border: 1px solid #2d3559; color: #fff; padding: 10px; border-radius: 6px; font-family: inherit; font-size: 14px; resize: vertical; margin: 0;"></textarea>
-            </div>
-        </div>
+
     </div>
     <!-- SEITE 2: UNTERMENÜS FÜR DIE SPIEL-EINSTELLUNGEN -->
     <div id="menu-step-2" style="display: none; width: 100%; max-width: 850px; flex-direction: column; gap: 20px;">
@@ -867,6 +935,52 @@ body {
  <div class="hud-bottom" id="hud-players-rotation" style="display:none;"></div>
  </div>
  </div>
+
+
+
+
+<!-- ZAHNRAD-MENÜ FENSTER (STAMMSPIELER & VERLAUF) -->
+<div class="modal-overlay" id="settings-db-modal" style="z-index: 3000;">
+    <div class="modal-content" style="max-width: 850px; height: auto; max-height: 90vh; border-color: var(--accent-cyan); box-shadow: 0 0 50px rgba(0, 240, 255, 0.35);">
+        <div class="modal-header">
+            <h2 style="font-size: 22px; color: var(--accent-cyan); margin: 0;"><i class="fas fa-cog"></i> VERWALTUNG & VERLAUF</h2>
+            <button type="button" onclick="closeSettingsModal()" style="width: auto; background: transparent; border: none; color: #ff3333; font-size: 28px; cursor: pointer; margin: 0; padding: 0 5px;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            
+            <!-- STAMMSPIELER-DATENBANK -->
+            <div class="section-box" style="padding: 18px; margin: 0;">
+                <div class="section-title" style="font-size: 16px; margin-bottom: 10px;"><i class="fa-solid fa-address-book"></i> Stammspieler-Datenbank</div>
+                <p style="font-size: 13px; color: #aaa; margin-top: 0; margin-bottom: 10px;">Ein Name pro Zeile (wird automatisch gespeichert):</p>
+                <textarea id="player-database-input" oninput="speichereSpielerAusTexteingabe()" placeholder="Ein Name pro Zeile..." style="width: 100%; height: 220px; background: #111424; border: 1px solid #2d3559; color: #fff; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 15px; resize: vertical; margin: 0; box-sizing: border-box;"></textarea>
+            </div>
+
+            <!-- VERLAUF / LOGBUCH -->
+            <div class="section-box" style="padding: 18px; margin: 0; display: flex; flex-direction: column;">
+                <div class="section-title" style="font-size: 16px; margin-bottom: 10px;"><i class="fa-solid fa-clock-rotate-left"></i> Spiel- & Kassenverlauf</div>
+                <p style="font-size: 13px; color: #aaa; margin-top: 0; margin-bottom: 10px;">Alle Treffer, Strafen und Ereignisse:</p>
+                <div id="history-log" style="font-family: monospace; font-size: 12px; overflow-y: auto; background: #07090f; padding: 12px; border-radius: 8px; height: 220px; color: #888; border: 1px solid #1f2642;">
+                    Bereit zum Start...
+                </div>
+            </div>
+
+        </div>
+        <button type="button" onclick="closeSettingsModal()" class="btn-primary" style="margin-top: 15px; padding: 14px; cursor: pointer;">
+            SPEICHERN & SCHLIESSEN
+        </button>
+    </div>
+</div>
+
+<script>
+function openSettingsModal() { document.getElementById('settings-db-modal').classList.add('open'); }
+function closeSettingsModal() { document.getElementById('settings-db-modal').classList.remove('open'); }
+</script>
+
+
+
+
+
+
 
 <!-- ANLEITUNGS-FENSTER FÜR MITSPIELER (FALLS ROSI NICHT DA IST) -->
 <div class="modal-overlay" id="help-modal" style="z-index: 3000;">
@@ -2635,6 +2749,32 @@ async function connectToGranBoard() {
         const characteristic = await service.getCharacteristic(GRANBOARD_CHAR_UUID.toLowerCase());
         
         await characteristic.startNotifications();
+
+        // NEU: LED-Außenring beim Verbinden sauber starten (Regenbogen-Lauflicht / Neon-Ring)
+        try {
+            const characteristics = await service.getCharacteristics();
+            const writeChar = characteristics.find(c => c.properties.write || c.properties.writeWithoutResponse);
+            if (writeChar) {
+                window.granboardWriteChar = writeChar;
+
+
+            }
+        } catch (ledErr) {
+            console.warn("LED-Ring-Steuerung nicht verfügbar:", ledErr);
+        }
+
+// Lässt den echten LED-Ring am GranBoard bei einem Sieg im Regenbogen-Modus drehen
+async function triggerGranboardWinLed() {
+    if (!window.granboardWriteChar) return;
+    try {
+        const winSpin = new Uint8Array([0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01]);
+        await window.granboardWriteChar.writeValue(winSpin);
+    } catch (e) {
+        console.warn("Sieg-LED konnte nicht gesendet werden:", e);
+    }
+}
+
+
         characteristic.addEventListener('characteristicvaluechanged', (e) => {
             let value = e.target.value;
             let uint8Array = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
