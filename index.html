@@ -579,163 +579,253 @@ body {
 
 
 <body>
-<!-- BESCHRIFTETER MENÜ-TRIGGERKNOPF (RECHTSBÜNDIG) -->
-<div class="settings-toggle-btn" onclick="toggleSettingsMenu()" style="position: absolute; top: 20px; right: 30px; left: auto; background: rgba(0, 240, 255, 0.1); border: 2px solid var(--accent-cyan); color: var(--accent-cyan); padding: 10px 24px; font-family: 'Orbitron'; font-weight: 900; font-size: 16px; border-radius: 8px; cursor: pointer; letter-spacing: 2px; box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); transition: all 0.3s ease; z-index: 1000; width: auto; display: flex; align-items: center; gap: 8px;" onmouseover="this.style.background='rgba(0, 240, 255, 0.25)'; this.style.boxShadow='0 0 25px rgba(0, 240, 255, 0.5)';" onmouseout="this.style.background='rgba(0, 240, 255, 0.1)'; this.style.boxShadow='0 0 15px rgba(0, 240, 255, 0.2)';">
-  <i class="fa-solid fa-gear"></i> MENÜ
-</div>
 
+<!-- BUTTON ZUM ZURÜCKKEHREN INS HAUPTMENÜ (Im Spiel sichtbar) -->
+<button id="btn-back-to-menu" onclick="openMainMenu()" style="display: none; position: fixed; top: 20px; right: 30px; background: rgba(0, 240, 255, 0.15); border: 2px solid var(--accent-cyan); color: var(--accent-cyan); padding: 10px 20px; font-family: 'Orbitron', sans-serif; font-weight: bold; font-size: 14px; border-radius: 8px; cursor: pointer; z-index: 1000; box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);">
+    <i class="fa-solid fa-house"></i> HAUPTMENÜ
+</button>
+<!-- VERSTECKTE SYSTEM-FELDER (Für Spiellogik im Hintergrund) -->
+<div style="display: none;">
+    <select id="game-mode">
+        <option value="x01">x01</option>
+        <option value="x01_teams">x01_teams</option>
+        <option value="cricket">cricket</option>
+        <option value="maxicricket">maxicricket</option>
+        <option value="split">split</option>
+        <option value="shanghai">shanghai</option>
+        <option value="rugby">rugby</option>
 
-
-
-
-
-
-
-
- <!-- DIE SIDEBAR -->
- <div class="sidebar open" id="sliding-settings-menu" style="left: 0px; padding: 20px 25px 15px 25px;">
-   
-   <!-- TOP-BAR: Maximale Breite, kein Quetschen mehr -->
-   <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; border-bottom: 2px solid rgba(255,255,255,0.1); padding-bottom: 15px; gap: 15px; width: 100%;">
-     
-     <!-- Menü schließen -->
-     <button onclick="toggleSettingsMenu()" style="background: transparent; border: 2px solid var(--accent-cyan); color: var(--accent-cyan); font-size: 15px; padding: 7px 14px; border-radius: 6px; cursor: pointer; transition: all 0.3s; font-family: 'Orbitron', sans-serif; font-weight: 900; white-space: nowrap;">
-       ◀ MENÜ
-     </button>
-     
-     <!-- NEU: Rosis fetter, blinkender Titel -->
-     <div style="text-align: center; flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Orbitron', sans-serif; line-height: 1.1;">
-       <span class="blink-neon" style="font-size: 22px; letter-spacing: 1.5px;">GRANBOARD</span>
-       <span style="font-size: 13px; color: var(--accent-gold); font-weight: bold; letter-spacing: 3px; margin-top: 2px; text-transform: uppercase;">by Rosi</span>
-     </div>
-     
-     <!-- Board verbinden (Hat jetzt massig Platz!) -->
-     <button id="btnConnect" style="background: rgba(0, 85, 255, 0.25); border: 2px solid #00d2ff; color: #00d2ff; font-size: 14px; padding: 7px 14px; border-radius: 6px; cursor: pointer; transition: all 0.3s; font-family: 'Orbitron', sans-serif; font-weight: 900; white-space: nowrap;"
-             onmouseover="this.style.background='rgba(0, 210, 255, 0.4)'; this.style.boxShadow='0 0 12px #00d2ff';" 
-             onmouseout="this.style.background='rgba(0, 85, 255, 0.25)'; this.style.boxShadow='none';">
-       CONNECT BT
-     </button>
-   </div>
-
-
-   <!-- 1. TRAINING-SETUP (Größere Beschriftungen & Boxen) -->
-   <div class="section-box" id="setup-panel" style="margin-bottom: 18px; padding: 15px 18px;">
-     <div class="section-title" style="font-size: 16px; margin-bottom: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;"><i class="fa-solid fa-sliders"></i> Training-Setup</div>
-     
-     <label style="font-size: 14px; margin-bottom: 6px; font-weight: bold; color: #aaa;">Spielmodus</label>
-     <select id="game-mode" onchange="toggleGameModeOptions()" style="padding: 10px; font-size: 16px; margin-bottom: 14px; font-family: 'Orbitron', sans-serif; font-weight: bold;">
-       <option value="x01">301 - 1001 (Einzelspieler)</option>
-       <option value="x01_teams">301 - 1001 (Team-Modus)</option>
-       <option value="cricket">Klassik Cricket (15 - Bull)</option>
-       <option value="maxicricket">Maxi Cricket (10 - Bull)</option>
-       <option value="split">Split Score</option>
-     </select>
-     
-     <!-- X01 OPTIONEN -->
-     <div id="x01-options">
-       <label style="font-size: 14px; margin-bottom: 6px; font-weight: bold; color: #aaa;">Punkte-Ziel</label>
-       <select id="x01-target" style="padding: 10px; font-size: 16px; margin-bottom: 14px; font-family: 'Orbitron', sans-serif;">
-         <option value="301">301</option>
-         <option value="501" selected>501</option>
-         <option value="701">701</option>
-         <option value="1001">1001</option>
-       </select>
-       <label style="font-size: 14px; margin-bottom: 6px; font-weight: bold; color: #aaa;">Einwurf (In)</label>
-       <select id="x01-in" style="padding: 10px; font-size: 16px; margin-bottom: 14px; font-family: 'Orbitron', sans-serif;">
-         <option value="open">Open In</option>
-         <option value="double">Double In</option>
-         <option value="master">Master In</option>
-       </select>
-
-
-
-
-    <label style="font-size: 14px; margin-bottom: 6px; font-weight: bold; color: #aaa;">Auswurf (Out)</label>
-    <select id="x01-out" style="padding: 10px; font-size: 16px; margin-bottom: 6px; font-family: 'Orbitron', sans-serif;">
-        <option value="open">Open Out</option>
-        <option value="double" selected>Double Out</option>
-        <option value="master">Master Out</option>
     </select>
 
-    <!-- HIER NEU EINFÜGEN: -->
-    <label style="font-size: 14px; margin-bottom: 6px; font-weight: bold; color: #aaa;">Bull-Wertung</label>
-    <select id="x01-bull" style="padding: 10px; font-size: 16px; margin-bottom: 6px; font-family: 'Orbitron', sans-serif;">
-        <option value="split" selected>Standard (25 / 50)</option>
-        <option value="50">Bullshooter (50 / 50)</option>
-    </select>
+    <select id="x01-target"><option value="301">301</option><option value="501" selected>501</option><option value="701">701</option><option value="1001">1001</option></select>
+    <select id="x01-in"><option value="open" selected>open</option><option value="double">double</option><option value="master">master</option></select>
+    <select id="x01-out"><option value="open">open</option><option value="double" selected>double</option><option value="master">master</option></select>
+    <select id="x01-bull"><option value="split" selected>split</option><option value="50">50</option></select>
+    <select id="split-start"><option value="12" selected>12</option><option value="15">15</option></select>
+    <select id="shanghai-rounds"><option value="7" selected>7</option><option value="15">15</option><option value="20">20</option></select>
+    <select id="rugby-target"><option value="35" selected>35</option><option value="70">70</option><option value="105">105</option></select>
+
 </div>
 
-     
-     <!-- SPLIT SCORE OPTIONEN -->
-     <div id="split-options" style="display: none;">
-       <label style="font-size: 14px; margin-bottom: 6px; font-weight: bold; color: #aaa;">Pfeilwechsel-Kürzung</label>
-       <select id="split-start" style="padding: 10px; font-size: 16px; margin-bottom: 6px; font-family: 'Orbitron', sans-serif;">
-         <option value="12">Ab Pfeil 12</option>
-         <option value="15">Ab Pfeil 15</option>
-       </select>
-     </div>
-   </div> 
+<!-- NEUE VOLLBILD-LOBBY MIT SEITEN-NAVIGATION -->
+<div id="main-dashboard" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 13, 26, 0.97); backdrop-filter: blur(12px); z-index: 900; overflow-y: auto; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center;">
+    
+    <!-- KOPFZEILE MIT TITEL & BLUETOOTH -->
+    <div style="width: 100%; max-width: 1000px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(0, 240, 255, 0.3); padding-bottom: 15px; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+        <div>
+            <span class="blink-neon" style="font-family: 'Orbitron', sans-serif; font-size: 28px; letter-spacing: 2px;">GRANBOARD 3D PRO</span>
+            <span style="font-family: 'Orbitron', sans-serif; font-size: 13px; color: var(--accent-gold); margin-left: 8px; letter-spacing: 2px;">BY ROSI</span>
+        </div>
+
+
+
+
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <button type="button" onclick="openHelpModal()" style="width: auto; margin: 0; background: rgba(255, 170, 0, 0.15); border: 2px solid var(--accent-gold); color: var(--accent-gold); font-size: 14px; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-weight: 900; box-shadow: 0 0 15px rgba(255, 170, 0, 0.2);">
+                <i class="fa-solid fa-circle-question"></i> ANLEITUNG
+            </button>
+            <button id="btnConnect" style="width: auto; margin: 0; background: rgba(0, 85, 255, 0.25); border: 2px solid #00d2ff; color: #00d2ff; font-size: 14px; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-weight: 900; box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);">
+                <i class="fa-brands fa-bluetooth-b"></i> CONNECT BT
+            </button>
+        </div>
+
+    </div>
+
+    <!-- SEITE 1: HAUPTMENÜ (DIE 4 GROSSEN SPIELE) -->
+    <div id="menu-step-1" style="width: 100%; max-width: 1000px; display: flex; flex-direction: column; gap: 25px;">
+        
+        <h2 style="text-align: center; color: var(--accent-gold); font-size: 20px; letter-spacing: 2px; margin: 0;">WÄHLE DEIN SPIEL</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+            
+            <button type="button" onclick="selectMainCategory('x01')" style="background: linear-gradient(135deg, rgba(0,240,255,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-cyan); color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(0,240,255,0.2); margin: 0;">
+                <i class="fa-solid fa-bullseye" style="font-size: 36px; color: var(--accent-cyan); margin-bottom: 12px; display: block;"></i>
+                <span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-cyan);">X01 EINZEL</span>
+                <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">301 • 501 • 701 • 1001</span>
+            </button>
+
+            <button type="button" onclick="selectMainCategory('x01_teams')" style="background: linear-gradient(135deg, rgba(57,255,20,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-green); color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(57,255,20,0.2); margin: 0;">
+                <i class="fa-solid fa-users" style="font-size: 36px; color: var(--accent-green); margin-bottom: 12px; display: block;"></i>
+                <span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-green);">X01 DOPPEL / TEAM</span>
+                <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Team-Modus mit Auscheck-Sperre</span>
+            </button>
+
+            <button type="button" onclick="selectMainCategory('cricket')" style="background: linear-gradient(135deg, rgba(255,0,85,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #ff0055; color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,0,85,0.2); margin: 0;">
+                <i class="fa-solid fa-crosshairs" style="font-size: 36px; color: #ff0055; margin-bottom: 12px; display: block;"></i>
+                <span style="font-size: 22px; font-weight: 900; display: block; color: #ff0055;">CRICKET</span>
+                <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Klassik (15-Bull) & Maxi (10-Bull)</span>
+            </button>
+
+            <button type="button" onclick="selectMainCategory('split')" style="background: linear-gradient(135deg, rgba(255,170,0,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-gold); color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,170,0,0.2); margin: 0;">
+                <i class="fa-solid fa-bolt" style="font-size: 36px; color: var(--accent-gold); margin-bottom: 12px; display: block;"></i>
+                <span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-gold);">SPLIT SCORE</span>
+                <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Ab 12 oder Ab 15 (Halbierung bei Fehlwurf)</span>
+            </button>
+
+            <button type="button" onclick="selectMainCategory('shanghai')" style="background: linear-gradient(135deg, rgba(176,38,255,0.18) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #b026ff; color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(176,38,255,0.25); margin: 0;">
+                <i class="fa-solid fa-crown" style="font-size: 36px; color: #b026ff; margin-bottom: 12px; display: block;"></i>
+                <span style="font-size: 22px; font-weight: 900; display: block; color: #b026ff;">SHANGHAI</span>
+                <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">1–7, 1–15 oder 1–20 (S+D+T = Sofortsieg!)</span>
+            </button>
+                       <button type="button" onclick="selectMainCategory('rugby')" style="background: linear-gradient(135deg, rgba(255,102,0,0.18) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #ff6600; color: #fff; padding: 30px 20px; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,102,0,0.25); margin: 0;">
+                <i class="fa-solid fa-football" style="font-size: 36px; color: #ff6600; margin-bottom: 12px; display: block;"></i>
+                <span style="font-size: 22px; font-weight: 900; display: block; color: #ff6600;">HIGH FLYER</span>
+                <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Bull = Ball klauen • Jedes Triple = 7 Pkt!</span>
+            </button>
 
 
 
 
 
+        </div>
+
+        <!-- UNTERER BEREICH: KASSE & STAMMSPIELER -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 10px;">
+            <div class="section-box" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div class="section-title" style="font-size: 16px;"><i class="fa-solid fa-cash-register"></i> Kasse & Verlauf</div>
+                    <div id="history-log" style="font-family: monospace; font-size: 12px; overflow-y: auto; background: #07090f; padding: 10px; border-radius: 6px; height: 80px; color: #777; margin-bottom: 15px;">
+                        Bereit zum Start...
+                    </div>
+                </div>
+                <button type="button" onclick="zeigeKassenAbrechnung()" style="width: 100%; background: linear-gradient(135deg, #ffaa00 0%, #ff5500 100%); color: #000; font-weight: bold; padding: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 14px; border: none; border-radius: 8px; margin: 0;">
+                    <i class="fa-solid fa-coins"></i> KASSEN-ABRECHNUNG ÖFFNEN
+                </button>
+            </div>
+
+            <div class="section-box" style="padding: 20px;">
+                <div class="section-title" style="font-size: 16px;"><i class="fa-solid fa-address-book"></i> Stammspieler-Datenbank</div>
+                <textarea id="player-database-input" oninput="speichereSpielerAusTexteingabe()" placeholder="Ein Name pro Zeile..." style="width: 100%; height: 125px; background: #111424; border: 1px solid #2d3559; color: #fff; padding: 10px; border-radius: 6px; font-family: inherit; font-size: 14px; resize: vertical; margin: 0;"></textarea>
+            </div>
+        </div>
+    </div>
+    <!-- SEITE 2: UNTERMENÜS FÜR DIE SPIEL-EINSTELLUNGEN -->
+    <div id="menu-step-2" style="display: none; width: 100%; max-width: 850px; flex-direction: column; gap: 20px;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <button type="button" onclick="backToStep1()" style="width: auto; margin: 0; background: rgba(255,255,255,0.1); border: 1px solid #555; color: #fff; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 13px;">
+                ◄ ZURÜCK ZUR SPIELAUSWAHL
+            </button>
+            <h2 id="step-2-title" style="color: var(--accent-cyan); font-size: 22px; margin: 0;">EINSTELLUNGEN</h2>
+        </div>
+
+        <!-- UNTERMENÜ A: X01 (EINZEL & DOPPEL) -->
+        <div id="sub-options-x01" class="section-box" style="display: none; padding: 25px; border: 2px solid var(--accent-cyan);">
+            
+            <div style="margin-bottom: 20px;">
+                <label style="font-size: 15px; color: var(--accent-gold); font-weight: bold; margin-bottom: 10px;">1. PUNKTE-ZIEL WÄHLEN:</label>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                    <button type="button" onclick="setOpt('x01-target', '301', this)" style="padding: 15px; font-family: 'Orbitron'; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer;">301</button>
+                    <button type="button" onclick="setOpt('x01-target', '501', this)" style="padding: 15px; font-family: 'Orbitron'; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; background: rgba(0,240,255,0.25); border: 2px solid var(--accent-cyan); color: var(--accent-cyan);">501</button>
+                    <button type="button" onclick="setOpt('x01-target', '701', this)" style="padding: 15px; font-family: 'Orbitron'; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer;">701</button>
+                    <button type="button" onclick="setOpt('x01-target', '1001', this)" style="padding: 15px; font-family: 'Orbitron'; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer;">1001</button>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="font-size: 15px; color: var(--accent-gold); font-weight: bold; margin-bottom: 10px;">2. EINWURF (IN):</label>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                    <button type="button" onclick="setOpt('x01-in', 'open', this)" style="padding: 14px; font-family: 'Orbitron'; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer; background: rgba(0,240,255,0.25); border: 2px solid var(--accent-cyan); color: var(--accent-cyan);">OPEN IN</button>
+                    <button type="button" onclick="setOpt('x01-in', 'double', this)" style="padding: 14px; font-family: 'Orbitron'; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer;">DOUBLE IN</button>
+                    <button type="button" onclick="setOpt('x01-in', 'master', this)" style="padding: 14px; font-family: 'Orbitron'; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer;">MASTER IN</button>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="font-size: 15px; color: var(--accent-gold); font-weight: bold; margin-bottom: 10px;">3. AUSWURF (OUT):</label>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                    <button type="button" onclick="setOpt('x01-out', 'open', this)" style="padding: 14px; font-family: 'Orbitron'; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer;">OPEN OUT</button>
+                    <button type="button" onclick="setOpt('x01-out', 'double', this)" style="padding: 14px; font-family: 'Orbitron'; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer; background: rgba(0,240,255,0.25); border: 2px solid var(--accent-cyan); color: var(--accent-cyan);">DOUBLE OUT</button>
+                    <button type="button" onclick="setOpt('x01-out', 'master', this)" style="padding: 14px; font-family: 'Orbitron'; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer;">MASTER OUT</button>
+                </div>
+            </div>
+
+            <div>
+                <label style="font-size: 15px; color: var(--accent-gold); font-weight: bold; margin-bottom: 10px;">4. BULL-WERTUNG:</label>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                    <button type="button" onclick="setOpt('x01-bull', 'split', this)" style="padding: 14px; font-family: 'Orbitron'; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer; background: rgba(0,240,255,0.25); border: 2px solid var(--accent-cyan); color: var(--accent-cyan);">STANDARD (25 / 50)</button>
+                    <button type="button" onclick="setOpt('x01-bull', '50', this)" style="padding: 14px; font-family: 'Orbitron'; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer;">BULLSHOOTER (50 / 50)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- UNTERMENÜ B: CRICKET -->
+        <div id="sub-options-cricket" class="section-box" style="display: none; padding: 25px; border: 2px solid #ff0055;">
+            <label style="font-size: 15px; color: var(--accent-gold); font-weight: bold; margin-bottom: 15px;">CRICKET VARIANTE WÄHLEN:</label>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px;">
+                <button type="button" onclick="setOpt('game-mode', 'cricket', this)" style="padding: 25px; font-family: 'Orbitron'; font-size: 18px; font-weight: bold; border-radius: 10px; cursor: pointer; background: rgba(0,240,255,0.25); border: 2px solid var(--accent-cyan); color: var(--accent-cyan);">
+                    KLASSIK CRICKET
+                    <span style="display: block; font-size: 12px; color: #ccc; font-family: 'Rajdhani'; margin-top: 5px;">Zahlen 15 bis 20 + Bull</span>
+                </button>
+                <button type="button" onclick="setOpt('game-mode', 'maxicricket', this)" style="padding: 25px; font-family: 'Orbitron'; font-size: 18px; font-weight: bold; border-radius: 10px; cursor: pointer;">
+                    MAXI CRICKET
+                    <span style="display: block; font-size: 12px; color: #ccc; font-family: 'Rajdhani'; margin-top: 5px;">Zahlen 10 bis 20 + Bull</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- UNTERMENÜ C: SPLIT SCORE -->
+        <div id="sub-options-split" class="section-box" style="display: none; padding: 25px; border: 2px solid var(--accent-gold);">
+            <label style="font-size: 15px; color: var(--accent-gold); font-weight: bold; margin-bottom: 15px;">START-ZAHL WÄHLEN:</label>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                <button type="button" onclick="setOpt('split-start', '12', this)" style="padding: 25px; font-family: 'Orbitron'; font-size: 18px; font-weight: bold; border-radius: 10px; cursor: pointer; background: rgba(0,240,255,0.25); border: 2px solid var(--accent-cyan); color: var(--accent-cyan);">
+                    AB ZAHL 12
+                    <span style="display: block; font-size: 12px; color: #ccc; font-family: 'Rajdhani'; margin-top: 5px;">13 Runden (12 bis D-Bull)</span>
+                </button>
+                <button type="button" onclick="setOpt('split-start', '15', this)" style="padding: 25px; font-family: 'Orbitron'; font-size: 18px; font-weight: bold; border-radius: 10px; cursor: pointer;">
+                    AB ZAHL 15
+                    <span style="display: block; font-size: 12px; color: #ccc; font-family: 'Rajdhani'; margin-top: 5px;">10 Runden (15 bis D-Bull)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- UNTERMENÜ D: SHANGHAI -->
+        <div id="sub-options-shanghai" class="section-box" style="display: none; padding: 25px; border: 2px solid #b026ff;">
+            <label style="font-size: 15px; color: var(--accent-gold); font-weight: bold; margin-bottom: 15px;">SHANGHAI LÄNGE WÄHLEN:</label>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                <button type="button" onclick="setOpt('shanghai-rounds', '7', this)" style="padding: 22px 15px; font-family: 'Orbitron'; font-size: 17px; font-weight: bold; border-radius: 10px; cursor: pointer; background: rgba(0,240,255,0.25); border: 2px solid var(--accent-cyan); color: var(--accent-cyan);">
+                    1 BIS 7
+                    <span style="display: block; font-size: 12px; color: #ccc; font-family: 'Rajdhani'; margin-top: 5px;">Kurz & knackig (7 Runden)</span>
+                </button>
+                <button type="button" onclick="setOpt('shanghai-rounds', '15', this)" style="padding: 22px 15px; font-family: 'Orbitron'; font-size: 17px; font-weight: bold; border-radius: 10px; cursor: pointer;">
+                    1 BIS 15
+                    <span style="display: block; font-size: 12px; color: #ccc; font-family: 'Rajdhani'; margin-top: 5px;">Mittel (15 Runden)</span>
+                </button>
+                <button type="button" onclick="setOpt('shanghai-rounds', '20', this)" style="padding: 22px 15px; font-family: 'Orbitron'; font-size: 17px; font-weight: bold; border-radius: 10px; cursor: pointer;">
+                    1 BIS 20
+                    <span style="display: block; font-size: 12px; color: #ccc; font-family: 'Rajdhani'; margin-top: 5px;">Volle Distanz (20 Runden)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- UNTERMENÜ E: HIGH FLYER -->
+        <div id="sub-options-rugby" class="section-box" style="display: none; padding: 25px; border: 2px solid #ff6600;">
+            <label style="font-size: 15px; color: var(--accent-gold); font-weight: bold; margin-bottom: 15px;">ZIEL-PUNKTZAHL WÄHLEN (1 TOUCHDOWN = 7 PKT):</label>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                <button type="button" onclick="setOpt('rugby-target', '35', this)" style="padding: 22px 15px; font-family: 'Orbitron'; font-size: 17px; font-weight: bold; border-radius: 10px; cursor: pointer; background: rgba(0,240,255,0.25); border: 2px solid var(--accent-cyan); color: var(--accent-cyan);">
+                    35 PUNKTE
+                    <span style="display: block; font-size: 12px; color: #ccc; font-family: 'Rajdhani'; margin-top: 5px;">5 Touchdowns (Schnell)</span>
+                </button>
+                <button type="button" onclick="setOpt('rugby-target', '70', this)" style="padding: 22px 15px; font-family: 'Orbitron'; font-size: 17px; font-weight: bold; border-radius: 10px; cursor: pointer;">
+                    70 PUNKTE
+                    <span style="display: block; font-size: 12px; color: #ccc; font-family: 'Rajdhani'; margin-top: 5px;">10 Touchdowns (Standard)</span>
+                </button>
+                <button type="button" onclick="setOpt('rugby-target', '105', this)" style="padding: 22px 15px; font-family: 'Orbitron'; font-size: 17px; font-weight: bold; border-radius: 10px; cursor: pointer;">
+                    105 PUNKTE
+                    <span style="display: block; font-size: 12px; color: #ccc; font-family: 'Rajdhani'; margin-top: 5px;">15 Touchdowns (Lang)</span>
+                </button>
+            </div>
+        </div>
 
 
- <!-- 2. FÜR HEUTE AUSWÄHLEN (Der blaue Button rutscht direkt darunter) -->
- <div class="section-box" style="margin-bottom: 12px; padding: 10px 18px;">
- <button type="button" onclick="openPlayerModal()" style="width: 100%; background: linear-gradient(135deg, #111424 0%, #1b223c 100%); border: 2px solid var(--accent-cyan); color: var(--accent-cyan); font-weight: bold; padding: 14px; cursor: pointer; box-shadow: 0 0 12px rgba(0,240,255,0.15); margin-bottom: 0; font-family: 'Orbitron'; font-size: 15px; letter-spacing: 1px;">
- <i class="fa-solid fa-user-gear"></i> SPIELER FÜR'S SPIEL AUSWÄHLEN 👥
- </button>
- </div>
 
+        <button type="button" onclick="openPlayerModal()" style="width: 100%; background: linear-gradient(135deg, #0055ff 0%, #00d2ff 100%); border: none; color: #fff; font-weight: 900; padding: 22px; cursor: pointer; box-shadow: 0 0 25px rgba(0,210,255,0.4); font-family: 'Orbitron', sans-serif; font-size: 18px; border-radius: 12px; letter-spacing: 1px;">
+            WEITER: SPIELER AUSWÄHLEN ►
+        </button>
 
+    </div>
+</div>
 
-
- <!-- 1. TRAINING STARTEN (Der rote/grüne Button ganz oben) -->
- <div class="section-box" style="margin-bottom: 12px; padding: 12px 18px;">
- <button id="btnStartGame" onclick="initTrainingSession()" disabled 
-style="background: linear-gradient(135deg, #990000 0%, #ff3333 100%); color: 
-#fff; font-weight: bold; padding: 16px; cursor: not-allowed; opacity: 0.9; 
-margin-bottom: 0; width: 100%; font-family: 'Orbitron'; font-size: 16px; 
-text-transform: uppercase; letter-spacing: 1px; border-radius: 6px; border: 
-none; box-shadow: 0 4px 15px rgba(0,0,0,0.4);">
- Spieler wählen
- </button>
- </div>
-
-
-
- <!-- 3. KASSEN-ABRECHNUNG (Der orangefarbene Button als dritter im Bunde) -->
- <div class="section-box" style="margin-bottom: 20px; padding: 10px 18px;">
- <button type="button" onclick="zeigeKassenAbrechnung()" style="width: 100%; 
-background: linear-gradient(135deg, #ffaa00 0%, #ff5500 100%); color: #000; 
-font-weight: bold; padding: 12px; cursor: pointer; font-family: 'Orbitron'; 
-font-size: 15px; border: none; border-radius: 6px; box-shadow: 0 0 15px 
-rgba(255,170,0,0.3);">
- <i class="fa-solid fa-cash-register"></i> KASSEN-ABRECHNUNG 💸
- </button>
- </div>
-
- <!-- 4. SPIELER-DATENBANK (Das Textfeld unter dem Button-Dreierpack) -->
- <div class="section-box" style="margin-bottom: 18px; padding: 15px 18px;">
- <div class="section-title" style="font-size: 16px; margin-bottom: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;"><i class="fa-solid fa-users"></i> Spieler-Datenbank</div>
- <label style="font-size: 12px; margin-bottom: 5px; color: #aaa;">Namen untereinander eintragen (ein Name pro Zeile):</label>
- <textarea id="player-database-input" oninput="speichereSpielerAusTexteingabe()" style="width: 100%; height: 150px; background: #111424; border: 1px solid #2d3559; color: #fff; padding: 10px; border-radius: 5px; font-family: inherit; font-size: 14px; resize: vertical; margin: 0;"></textarea>
- </div>
-
- <!-- 5. WURFHISTORIE (Bleibt ganz unten kleben) -->
- <div class="section-box" style="padding: 12px 18px; margin-top: auto;">
- <div class="section-title" style="font-size: 14px; margin-bottom: 8px; 
-color: #666;"><i class="fa-solid fa-clock-rotate-left"></i> Wurfhistorie</div>
- <div id="history-log" style="font-family:monospace; font-size:12px; 
-overflow-y:auto; background:#07090f; padding:8px; border-radius:4px; max-height:
-90px; color: #555;">
- Warte auf Trainingsstart...
- </div>
- </div>
-
- </div>
 
 
  <!-- 3D AREA AND HUD OVERLAYS (BEREINIGT) -->
@@ -778,6 +868,51 @@ overflow-y:auto; background:#07090f; padding:8px; border-radius:4px; max-height:
  </div>
  </div>
 
+<!-- ANLEITUNGS-FENSTER FÜR MITSPIELER (FALLS ROSI NICHT DA IST) -->
+<div class="modal-overlay" id="help-modal" style="z-index: 3000;">
+    <div class="modal-content" style="max-width: 900px; height: auto; max-height: 90vh; border-color: var(--accent-gold); box-shadow: 0 0 50px rgba(255, 170, 0, 0.4);">
+        <div class="modal-header">
+            <h2 style="font-size: 22px; color: var(--accent-gold); margin: 0;"><i class="fa-solid fa-book-open"></i> KURZANLEITUNG – SO GEHT'S!</h2>
+            <button type="button" onclick="closeHelpModal()" style="width: auto; background: transparent; border: none; color: #ff3333; font-size: 28px; cursor: pointer; margin: 0; padding: 0 5px;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body" style="font-family: 'Rajdhani', sans-serif; font-size: 17px; line-height: 1.5; color: #f0f4f8; display: flex; flex-direction: column; gap: 15px;">
+            
+            <div style="background: rgba(0, 240, 255, 0.08); border-left: 4px solid var(--accent-cyan); padding: 12px 16px; border-radius: 6px;">
+                <strong style="color: var(--accent-cyan); font-family: 'Orbitron', sans-serif; font-size: 15px;">1. GRANBOARD VERBINDEN (BLUETOOTH)</strong><br>
+                Schalte zuerst das GranBoard an der Wand ein (es blinkt). Tippe dann oben rechts auf den blauen Button <strong>„CONNECT BT“</strong> (oder irgendwo auf den Bildschirm) und wähle in der Liste das <strong>GranBoard</strong> aus. Wenn oben links <em>„Board Aktiv“</em> in Grün steht, seid ihr verbunden!
+            </div>
+
+            <div style="background: rgba(57, 255, 20, 0.08); border-left: 4px solid var(--accent-green); padding: 12px 16px; border-radius: 6px;">
+                <strong style="color: var(--accent-green); font-family: 'Orbitron', sans-serif; font-size: 15px;">2. SPIELMODUS & REGELN WÄHLEN</strong><br>
+                Tippe auf der Startseite auf das gewünschte Spiel (<strong>X01 Einzel</strong>, <strong>X01 Doppel</strong>, <strong>Cricket</strong> oder <strong>Split Score</strong>). Wähle auf der nächsten Seite die Punkte (z. B. 501) und das Out (z. B. Double Out) und tippe unten auf <strong>„WEITER: SPIELER AUSWÄHLEN“</strong>.
+            </div>
+
+            <div style="background: rgba(255, 170, 0, 0.08); border-left: 4px solid var(--accent-gold); padding: 12px 16px; border-radius: 6px;">
+                <strong style="color: var(--accent-gold); font-family: 'Orbitron', sans-serif; font-size: 15px;">3. SPIELER & TEAMS EINSTELLEN</strong><br>
+                • <strong>Einzelspieler:</strong> Einfach die Namen der Mitspieler antippen (leuchten dann Blau).<br>
+                • <strong>Team-Modus (Doppel):</strong> 1x tippen = <strong>Team 1 (Blau)</strong>, 2x tippen = <strong>Team 2 (Grün)</strong>, 3x tippen = <strong>Team 3 (Gold)</strong> usw.<br>
+                • <strong>Gast & Namen ändern:</strong> Unten auf <em>„Gast hinzufügen“</em> tippen. Auf dem PC per Rechtsklick (am Tablet/Handy lange gedrückt halten) könnt ihr jeden Namen umbenennen.<br>
+                • Danach unten rechts auf den grünen Button <strong>„TRAINING STARTEN“</strong> drücken!
+            </div>
+
+            <div style="background: rgba(255, 0, 85, 0.08); border-left: 4px solid #ff0055; padding: 12px 16px; border-radius: 6px;">
+                <strong style="color: #ff0055; font-family: 'Orbitron', sans-serif; font-size: 15px;">4. IM SPIEL & STRAFKASSE</strong><br>
+                • Nach 3 Pfeilen erscheint <strong>„PFEILE RAUSZIEHEN!“</strong> – kurz warten, bis es verschwindet, dann wirft der nächste.<br>
+                • Oben rechts über <strong>„HAUPTMENÜ“</strong> kommt ihr jederzeit zurück zur Startseite.<br>
+                • <strong>Kassen-Abrechnung:</strong> Zählt automatisch 0,50 € Spielgebühr, 0,20 € pro Fehlwurf neben die Scheibe (über 50 Rest) und 0,10 € für Runden unter 40 Punkten (über 100 Rest). Mit dem roten <strong>„X“</strong> wird ein Spieler auf 0,00 € gesetzt, wenn er bezahlt hat.
+            </div>
+
+        </div>
+        <button type="button" onclick="closeHelpModal()" class="btn-primary" style="margin-top: 15px; padding: 14px; cursor: pointer;">
+            ALLES KLAR – SCHLIESSEN
+        </button>
+    </div>
+</div>
+
+<script>
+function openHelpModal() { document.getElementById('help-modal').classList.add('open'); }
+function closeHelpModal() { document.getElementById('help-modal').classList.remove('open'); }
+</script>
 
 
 
@@ -799,9 +934,14 @@ overflow-y:auto; background:#07090f; padding:8px; border-radius:4px; max-height:
              <button type="button" onclick="addGuestPlayer()" style="background: rgba(255,170,0,0.15); border: 1px dashed var(--accent-gold); color: var(--accent-gold); font-weight: bold; margin: 0; padding: 12px; cursor: pointer; font-family: 'Orbitron';">
                  <i class="fa-solid fa-user-plus"></i> GAST HINZUFÜGEN
              </button>
-             <button type="button" onclick="closePlayerModal()" class="btn-primary" style="margin: 0; padding: 12px; cursor: pointer;">
-                 <i class="fa-solid fa-check"></i> AUSWAHL SPEICHERN
-             </button>
+
+            <button id="btnStartGame" type="button" onclick="closePlayerModal(); initTrainingSession();" disabled style="background: linear-gradient(135deg, #990000 0%, #ff3333 100%); color: #fff; font-weight: bold; padding: 14px; cursor: not-allowed; opacity: 0.9; margin: 0; width: 100%; font-family: 'Orbitron'; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; border-radius: 8px; border: none;">
+                Spieler wählen
+            </button>
+
+
+
+
          </div>
      </div>
  </div>
@@ -1273,22 +1413,84 @@ function toggleGameModeOptions() {
 
 
 
-
-function toggleSettingsMenu() {
-  const menu = document.getElementById('sliding-settings-menu');
-  if (!menu) return;
-  
-  if (menu.classList.contains('open')) {
-    menu.style.left = '-500px'; /* KORREKTUR: Schiebt die breite Sidebar ganz aus dem Bild */
-    menu.classList.remove('open');
-  } else {
-    menu.style.left = '0px';    /* Öffnet die Sidebar bündig am linken Rand */
-    menu.classList.add('open');
-  }
+function openMainMenu() {
+    backToStep1(); // <-- HIER EINFÜGEN: Setzt das Menü auf Seite 1 zurück
+    const dashboard = document.getElementById('main-dashboard');
+    const backBtn = document.getElementById('btn-back-to-menu');
+    if (dashboard) dashboard.style.display = 'flex';
+    if (backBtn) backBtn.style.display = 'none';
 }
 
 
 
+
+// Steuert den Wechsel von Seite 1 (Spielwahl) auf Seite 2 (Regel-Untermenü)
+function selectMainCategory(category) {
+    document.getElementById('menu-step-1').style.display = 'none';
+    document.getElementById('menu-step-2').style.display = 'flex';
+
+    // Alle Untermenüs erstmal ausblenden
+    document.getElementById('sub-options-x01').style.display = 'none';
+    document.getElementById('sub-options-cricket').style.display = 'none';
+    document.getElementById('sub-options-split').style.display = 'none';
+    document.getElementById('sub-options-shanghai').style.display = 'none';
+    document.getElementById('sub-options-rugby').style.display = 'none';
+
+    const titleEl = document.getElementById('step-2-title');
+    const gameModeSelect = document.getElementById('game-mode');
+
+    if (category === 'x01' || category === 'x01_teams') {
+        gameModeSelect.value = category;
+        document.getElementById('sub-options-x01').style.display = 'block';
+        titleEl.innerText = (category === 'x01') ? "X01 EINZEL - REGELN" : "X01 DOPPEL / TEAM - REGELN";
+    } else if (category === 'cricket') {
+        gameModeSelect.value = 'cricket';
+        document.getElementById('sub-options-cricket').style.display = 'block';
+        titleEl.innerText = "CRICKET - VARIANTE";
+    } else if (category === 'split') {
+        gameModeSelect.value = 'split';
+        document.getElementById('sub-options-split').style.display = 'block';
+        titleEl.innerText = "SPLIT SCORE - OPTIONEN";
+    } else if (category === 'shanghai') {
+        gameModeSelect.value = 'shanghai';
+        document.getElementById('sub-options-shanghai').style.display = 'block';
+        titleEl.innerText = "SHANGHAI - RUNDENWAHL";
+       } else if (category === 'rugby') {
+        gameModeSelect.value = 'rugby';
+        document.getElementById('sub-options-rugby').style.display = 'block';
+        titleEl.innerText = "HIGH FLYER - ZIELPUNKTE";
+    }
+
+    toggleGameModeOptions();
+}
+
+
+
+// Zurück von Seite 2 auf Seite 1
+function backToStep1() {
+    document.getElementById('menu-step-2').style.display = 'none';
+    document.getElementById('menu-step-1').style.display = 'flex';
+}
+
+// Färbt den geklickten Regel-Button neon-cyan und speichert den Wert im Hintergrund
+function setOpt(selectId, val, btnElement) {
+    const sel = document.getElementById(selectId);
+    if (sel) sel.value = val;
+
+    // Alle Geschwister-Buttons in dieser Gruppe zurücksetzen
+    const parentGrid = btnElement.parentElement;
+    const allBtns = parentGrid.querySelectorAll('button');
+    allBtns.forEach(b => {
+        b.style.background = '#111424';
+        b.style.border = '1px solid #2d3559';
+        b.style.color = '#fff';
+    });
+
+    // Den angeklickten Button hervorheben
+    btnElement.style.background = 'rgba(0, 240, 255, 0.25)';
+    btnElement.style.border = '2px solid var(--accent-cyan)';
+    btnElement.style.color = 'var(--accent-cyan)';
+}
 
 
 
@@ -1317,13 +1519,22 @@ function initTrainingSession() {
  }
  if(currentSessionMode === 'split') startScore = 40;
  if(currentSessionMode === 'cricket' || currentSessionMode === 'maxicricket') startScore = 0;
- 
+
+            if(currentSessionMode === 'shanghai') startScore = 0;
+            if(currentSessionMode === 'rugby') startScore = 0;
+
+
+
 activePlayers.push({
  memberId: i,
  name: pName,
  score: startScore,
  totalDarts: 0,
  team: zugewiesenesTeam,
+           shanghaiTurnHits: { 1: false, 2: false, 3: false },
+
+
+
  // --- NEU: STRAFKASSE VARIABLEN ---
  penalties: {
     misses: 0,     // Anzahl Fehlwürfe
@@ -1339,21 +1550,57 @@ activePlayers.push({
  }
  }
  if(activePlayers.length === 0) { return alert("Bitte wähle mindestens 1 Mitglied aus!"); }
+    // NEU: Im Team-Modus Spieler abwechselnd nach Teams sortieren (T1, T2, T1, T2...)
+    if (currentSessionMode === 'x01_teams') {
+        const teamBuckets = {};
+        activePlayers.forEach(p => {
+            const t = p.team || 1;
+            if (!teamBuckets[t]) teamBuckets[t] = [];
+            teamBuckets[t].push(p);
+        });
+
+        const sortedPlayers = [];
+        const teamKeys = Object.keys(teamBuckets).map(Number).sort((a, b) => a - b);
+        let added = true;
+
+        while (added) {
+            added = false;
+            teamKeys.forEach(tKey => {
+                if (teamBuckets[tKey].length > 0) {
+                    sortedPlayers.push(teamBuckets[tKey].shift());
+                    added = true;
+                }
+            });
+        }
+        activePlayers = sortedPlayers;
+    }
+
+
+
  currentPlayerIdx = 0; dartsThrownThisTurn = 0;
  isProcessingTurnChange = false;
+    window.rugbyBallOwnerIdx = -1;
+
+
  // Schaltet das Standard-Scoreboard komplett ab, wir nutzen nur noch das große Multi-Display!
  document.getElementById('main-scoreboard').style.display = 'none';
  document.getElementById('cricket-matrix-hud').style.display = 'block';
  if(document.getElementById('app-version-date')) 
 document.getElementById('app-version-date').style.display = 'none'; 
- document.getElementById('setup-panel').style.opacity = '0.5';
+
  updateHud();
-  // --- GARANTIERTES SCHLIESSEN DER SIDEBAR BEI SPIELSTART ---
-  const menu = document.getElementById('sliding-settings-menu');
-  if (menu) {
-    menu.style.left = '-500px'; /* KORREKTUR: Auch hier auf -460px setzen */
-    menu.classList.remove('open');
-  }
+
+
+
+    // --- HAUPTSEITE AUSBLENDEN & ZURÜCK-BUTTON ANZEIGEN ---
+    const dashboard = document.getElementById('main-dashboard');
+    const backBtn = document.getElementById('btn-back-to-menu');
+    if (dashboard) dashboard.style.display = 'none';
+    if (backBtn) backBtn.style.display = 'block';
+
+
+
+
 
  logHistory(`=== Training gestartet: ${currentSessionMode.toUpperCase()} ===`);
 }
@@ -1433,6 +1680,44 @@ function updateHud() {
  <span style="font-size: 50px; color: ${ziel.color}; text-shadow: 0 0 20px ${ziel.color}; letter-spacing: 2px;"> ${ziel.desc} </span> 🎯
  </div>`;
  }
+    else if (currentSessionMode === 'shanghai') {
+        const maxShRounds = parseInt(document.getElementById('shanghai-rounds')?.value) || 7;
+        const shTarget = Math.min(aktuelleRunde, maxShRounds);
+        const hits = pCurrent.shanghaiTurnHits || { 1: false, 2: false, 3: false };
+        const badgeStyle = (hit) => hit 
+            ? 'background: rgba(57,255,20,0.25); border: 2px solid #39ff14; color: #39ff14; box-shadow: 0 0 10px rgba(57,255,20,0.4);' 
+            : 'background: rgba(255,255,255,0.05); border: 1px solid #444; color: #666;';
+
+        targetBannerHtml = `
+        <div style="background: rgba(176, 38, 255, 0.15); border: 3px solid #b026ff; border-radius: 12px; padding: 15px; text-align: center; margin-bottom: 20px; font-family: 'Orbitron'; font-weight: 900;">
+            <span style="font-size: 16px; color: #ccc; letter-spacing: 2px; display: block;">SHANGHAI RUNDE ${shTarget} VON ${maxShRounds} – ZIELZAHL:</span>
+            <span style="font-size: 56px; color: #b026ff; text-shadow: 0 0 25px #b026ff; display: block; line-height: 1.1; margin: 5px 0;">${shTarget}</span>
+            <div style="display: flex; justify-content: center; gap: 15px; margin-top: 8px; font-size: 14px;">
+                <span style="padding: 5px 14px; border-radius: 6px; ${badgeStyle(hits[1])}">SINGLE ${shTarget}</span>
+                <span style="padding: 5px 14px; border-radius: 6px; ${badgeStyle(hits[2])}">DOUBLE ${shTarget}</span>
+                <span style="padding: 5px 14px; border-radius: 6px; ${badgeStyle(hits[3])}">TRIPLE ${shTarget}</span>
+            </div>
+        </div>`;
+    }
+
+
+    else if (currentSessionMode === 'rugby') {
+        const rugbyGoal = parseInt(document.getElementById('rugby-target')?.value) || 35;
+        const ownerIdx = (typeof window.rugbyBallOwnerIdx === 'number') ? window.rugbyBallOwnerIdx : -1;
+        const hasBall = (ownerIdx === currentPlayerIdx);
+        const ownerName = (ownerIdx >= 0 && activePlayers[ownerIdx]) ? activePlayers[ownerIdx].name : "NIEMAND (ANSTOSS!)";
+
+        targetBannerHtml = `
+        <div style="background: ${hasBall ? 'rgba(57, 255, 20, 0.15)' : 'rgba(255, 102, 0, 0.15)'}; border: 3px solid ${hasBall ? '#39ff14' : '#ff6600'}; border-radius: 12px; padding: 15px; text-align: center; margin-bottom: 20px; font-family: 'Orbitron'; font-weight: 900;">
+            <span style="font-size: 15px; color: #ccc; letter-spacing: 2px; display: block;">HIGH FLYER (ZIEL: ${rugbyGoal} PKT) • BALLBESITZ: <strong style="color: #fff;">${ownerName}</strong></span>
+            <span style="font-size: 32px; color: ${hasBall ? '#39ff14' : '#ff6600'}; text-shadow: 0 0 20px ${hasBall ? '#39ff14' : '#ff6600'}; display: block; margin-top: 6px;">
+                ${hasBall ? '🏈 DU HAST DEN BALL! WIRF AUF TRIPLE (+7 PKT)!' : '🎯 TRIFF DAS BULLSEYE UM DEN BALL ZU KLAUEN!'}
+            </span>
+        </div>`;
+    }
+
+
+
   else if (currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') {
     const x01Target = document.getElementById('x01-target').value;
     const rawIn = document.getElementById('x01-in')?.value || 'open';
@@ -1476,44 +1761,93 @@ function updateHud() {
  let layoutContainerStart = `<div style="display: flex; gap: 30px; width: 100%; align-items: stretch; font-family:'Orbitron';">`;
  let layoutContainerEnd = `</div>`;
  
- let horizontalRowsHtml = `<div style="display: flex; flex-direction: column; gap: 12px; width: 380px; flex-shrink: 0;">`;
- 
- activePlayers.forEach((p, idx) => {
- const isCurrent = (idx === currentPlayerIdx);
- const borderColor = isCurrent ? 'var(--accent-cyan)' : 'rgba(255,255,255,0.08)';
- const bgBox = isCurrent ? 'rgba(0, 240, 255, 0.15)' : 'rgba(15, 20, 38, 0.4)';
- const shadow = isCurrent ? 'box-shadow: 0 0 15px rgba(0,240,255,0.3);' : '';
- const nameColor = isCurrent ? 'var(--accent-cyan)' : '#ffffff';
- 
- horizontalRowsHtml += `
- <div id="player-row-${idx}" style="display: flex; justify-content: space-between; align-items: center; background:${bgBox}; border: 2px solid ${borderColor}; ${shadow} border-radius: 8px; padding: 12px 20px; transition: all 0.2s;">
- <div style="font-size: 18px; font-weight: 700; color: ${nameColor}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; display: flex; align-items: center; gap: 8px;">
- ${isCurrent ? '<span style="color:var(--accent-cyan); animation: pulse 1s infinite alternate;">▶</span>' : ''} 
- <span>${p.name}</span>
- </div>
- <div style="font-size: 22px; font-weight: 900; color: var(--accent-green); text-shadow: 0 0 10px rgba(57,255,20,0.4);">
- ${p.score} <span style="font-size: 12px; color: #aaa; font-weight: normal;">${(currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') ? 'PKT' : 'PTS'}</span>
- </div>
- </div>
- 
-`
-;
 
 
+    let horizontalRowsHtml = `<div style="display: flex; flex-direction: column; gap: 10px; width: 410px; flex-shrink: 0;">`;
 
+    const teamColors = {
+        1: '#00f0ff', // Neon Cyan
+        2: '#39ff14', // Neon Grün
+        3: '#ffaa00', // Neon Gold
+        4: '#ff0055', // Neon Pink
+        5: '#b026ff'  // Neon Violett
+    };
 
+    // 1. TEAM-GESAMTPUNKTE & SPERR-ÜBERSICHT (NUR IM TEAM-MODUS)
+    if (currentSessionMode === 'x01_teams') {
+        const teamTotals = {};
+        activePlayers.forEach(pl => {
+            const t = pl.team || 1;
+            teamTotals[t] = (teamTotals[t] || 0) + pl.score;
+        });
 
-  // === HIER STARTET DEIN BESTEHENDER CODE (ANKER DAVOR) ===
-  });
-  horizontalRowsHtml += '</div>';
- 
+        const teamNumbers = Object.keys(teamTotals).map(Number).sort((a, b) => a - b);
+
+        horizontalRowsHtml += `<div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 2px solid rgba(255,255,255,0.12);">`;
+        teamNumbers.forEach(tNum => {
+            const tScore = teamTotals[tNum];
+            const tColor = teamColors[tNum] || '#00f0ff';
+            const otherScores = teamNumbers.filter(n => n !== tNum).map(n => teamTotals[n]);
+            const isLocked = otherScores.length > 0 && tScore > Math.min(...otherScores);
+
+            const statusHtml = isLocked
+                ? `<span style="background: rgba(255,51,51,0.2); border: 1px solid #ff3333; color: #ff5555; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 900;">🔒 GESPERRT</span>`
+                : `<span style="background: rgba(57,255,20,0.2); border: 1px solid #39ff14; color: #39ff14; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 900;">🔓 CHECK FREI</span>`;
+
+            horizontalRowsHtml += `
+                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(10, 14, 28, 0.92); border-left: 5px solid ${tColor}; padding: 8px 14px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.4);">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 14px; font-weight: 900; color: ${tColor};">TEAM ${tNum}</span>
+                        ${statusHtml}
+                    </div>
+                    <div style="font-size: 20px; font-weight: 900; color: #fff;">
+                        ${tScore} <span style="font-size: 10px; color: #888; font-weight: normal;">GES</span>
+                    </div>
+                </div>
+            `;
+        });
+        horizontalRowsHtml += `</div>`;
+    }
+
+    // 2. SPIELER-LISTE MIT FARBIGEM TEAM-BADGE
+    activePlayers.forEach((p, idx) => {
+        const isCurrent = (idx === currentPlayerIdx);
+        const tNum = p.team || 1;
+        const tColor = teamColors[tNum] || '#00f0ff';
+
+        const activeColor = (currentSessionMode === 'x01_teams') ? tColor : 'var(--accent-cyan)';
+        const borderColor = isCurrent ? activeColor : (currentSessionMode === 'x01_teams' ? `${tColor}55` : 'rgba(255,255,255,0.08)');
+        const bgBox = isCurrent ? 'rgba(0, 240, 255, 0.15)' : 'rgba(15, 20, 38, 0.45)';
+        const shadow = isCurrent ? `box-shadow: 0 0 15px ${activeColor}44;` : '';
+        const nameColor = isCurrent ? activeColor : '#ffffff';
+
+        const teamBadgeHtml = (currentSessionMode === 'x01_teams')
+            ? `<span style="background: ${tColor}25; border: 1px solid ${tColor}; color: ${tColor}; font-size: 11px; font-weight: 900; padding: 2px 6px; border-radius: 4px; flex-shrink: 0;">T${tNum}</span>`
+            : '';
+
+        horizontalRowsHtml += `
+        <div id="player-row-${idx}" style="display: flex; justify-content: space-between; align-items: center; background:${bgBox}; border: 2px solid ${borderColor}; ${shadow} border-radius: 8px; padding: 11px 16px; transition: all 0.2s;">
+            <div style="font-size: 17px; font-weight: 700; color: ${nameColor}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 245px; display: flex; align-items: center; gap: 8px;">
+                ${isCurrent ? `<span style="color:${activeColor}; animation: pulse 1s infinite alternate;">►</span>` : ''}
+                ${teamBadgeHtml}
+                <span style="overflow: hidden; text-overflow: ellipsis;">${p.name}</span>
+            </div>
+            <div style="font-size: 22px; font-weight: 900; color: var(--accent-green); text-shadow: 0 0 10px rgba(57,255,20,0.4); flex-shrink: 0;">
+                ${p.score} <span style="font-size: 11px; color: #aaa; font-weight: normal;">${(currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') ? 'PKT' : 'PTS'}</span>
+            </div>
+        </div>
+        `;
+    });
+    horizontalRowsHtml += '</div>';
  
   // =========================================================================
   // AB HIER DEN ALTEN BLOCK LÖSCHEN UND DURCH DIESEN NEUEN CODE ERSETZEN:
   // =========================================================================
   let mainFocusCardHtml = '';
    
-  if (currentSessionMode === 'x01' || currentSessionMode === 'split' || currentSessionMode === 'x01_teams') {
+    if (currentSessionMode === 'x01' || currentSessionMode === 'split' || currentSessionMode === 'x01_teams' || currentSessionMode === 'shanghai' || currentSessionMode === 'rugby') {
+
+
     let lockNoticeHtml = "";
    
     // 1. TEAM-SPERR-LOGIK
@@ -1653,9 +1987,17 @@ function updateHud() {
 
 
 
+let lastHitTimestamp = 0; // <-- NEU: Merkt sich die Zeit des letzten Treffers
 
 function processHit(matrixKey) {
+    const now = Date.now();
+    // Ignoriert Signale, die schneller als 350 Millisekunden hintereinander kommen (Sensor-Prellen)
+    if (now - lastHitTimestamp < 350) return; 
+    lastHitTimestamp = now;
+
     if(activePlayers.length === 0 || isProcessingTurnChange) return;
+
+
     const hit = EXACT_BOARD_MATRIX[matrixKey] || EXACT_BOARD_MATRIX["MISS"];
     const p = activePlayers[currentPlayerIdx];
 
@@ -1915,6 +2257,113 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
     }
 
     }
+
+    // =========================================================================
+    // --- 4. SHANGHAI LOGIK (INKLUSIVE SOFORTSIEG BEI S + D + T) ---
+    // =========================================================================
+    else if (currentSessionMode === 'shanghai') {
+        const maxShRounds = parseInt(document.getElementById('shanghai-rounds')?.value) || 7;
+        const aktuelleRunde = Math.floor((p.totalDarts - 1) / 3) + 1;
+        if (!p.shanghaiTurnHits) p.shanghaiTurnHits = { 1: false, 2: false, 3: false };
+
+        if (hit.v === aktuelleRunde && hit.m >= 1 && hit.m <= 3) {
+            p.score += points;
+            p.shanghaiTurnHits[hit.m] = true;
+            logHistory(`👑 ${p.name} trifft ${hit.t} ${hit.v} (+${points} PTS)`);
+
+            // PRÜFUNG AUF SHANGHAI-SOFORTSIEG (Single + Double + Triple in dieser Aufnahme!)
+            if (p.shanghaiTurnHits[1] && p.shanghaiTurnHits[2] && p.shanghaiTurnHits[3]) {
+                isX01Win = true;
+                logHistory(`👑🔥 SHANGHAI! ${p.name} gewinnt sofort auf der ${aktuelleRunde}!`);
+                showBanner(`SHANGHAI! ${p.name} GEWINNT SOFORT!`);
+                let winSound = localStorage.getItem('mkk_sound_win') || 'Gewonnen.wav';
+                new Audio(winSound).play().catch(e => {});
+
+                setTimeout(() => {
+                    hideBanner();
+                    activePlayers.forEach(pl => { pl.score = 0; pl.totalDarts = 0; pl.shanghaiTurnHits = {1:false,2:false,3:false}; });
+                    currentPlayerIdx = 0; dartsThrownThisTurn = 0;
+                    updateHud();
+                }, 5000);
+                return;
+            }
+        } else {
+            logHistory(`${p.name}: Daneben (Ziel war ${aktuelleRunde})`);
+        }
+
+        // Nach dem 3. Pfeil S/D/T-Status zurücksetzen & prüfen, ob das Spiel nach der letzten Runde vorbei ist
+        if (dartsThrownThisTurn >= 3) {
+            p.shanghaiTurnHits = { 1: false, 2: false, 3: false };
+            const allFinished = activePlayers.every(pl => pl.totalDarts >= maxShRounds * 3);
+            if (allFinished) {
+                isX01Win = true;
+                const winner = [...activePlayers].sort((a, b) => b.score - a.score)[0];
+                logHistory(`🏆 SHANGHAI ENDE! ${winner.name} siegt mit ${winner.score} Punkten!`);
+                showBanner(`SIEGER: ${winner.name} (${winner.score} PKT)!`);
+                let winSound = localStorage.getItem('mkk_sound_win') || 'Gewonnen.wav';
+                new Audio(winSound).play().catch(e => {});
+
+                setTimeout(() => {
+                    hideBanner();
+                    activePlayers.forEach(pl => { pl.score = 0; pl.totalDarts = 0; pl.shanghaiTurnHits = {1:false,2:false,3:false}; });
+                    currentPlayerIdx = 0; dartsThrownThisTurn = 0;
+                    updateHud();
+                }, 5000);
+                return;
+            }
+        }
+    }
+
+    // =========================================================================
+    // --- 5. HIGH FLYER LOGIK (BULL = BALL KLAUEN, TRIPLE = 7 PKT TOUCHDOWN) ---
+    // =========================================================================
+    else if (currentSessionMode === 'rugby') {
+        const rugbyGoal = parseInt(document.getElementById('rugby-target')?.value) || 35;
+        if (typeof window.rugbyBallOwnerIdx !== 'number') window.rugbyBallOwnerIdx = -1;
+
+        if (hit.v === 25) {
+            // Bullseye getroffen -> Ball erobert / geklaut!
+            if (window.rugbyBallOwnerIdx !== currentPlayerIdx) {
+                window.rugbyBallOwnerIdx = currentPlayerIdx;
+                logHistory(`🏈 BALLKLAU! ${p.name} erobert den Ball über das Bullseye!`);
+                showBanner(`🏈 ${p.name} HAT DEN BALL!`);
+                setTimeout(hideBanner, 1500);
+            } else {
+                logHistory(`🏈 ${p.name} trifft erneut Bull (behält den Ball).`);
+            }
+        } else if (hit.m === 3) {
+            // Triple getroffen -> Zählt nur, wenn der Spieler den Ball hat!
+            if (window.rugbyBallOwnerIdx === currentPlayerIdx) {
+                p.score += 7;
+                logHistory(`🔥 TOUCHDOWN! ${p.name} trifft T${hit.v} (+7 PKT -> ${p.score}/${rugbyGoal})`);
+                showBanner(`🏈 TOUCHDOWN! +7 PKT!`);
+                setTimeout(hideBanner, 1200);
+
+                if (p.score >= rugbyGoal) {
+                    isX01Win = true;
+                    logHistory(`🏆 ${p.name} gewinnt HIGH FLYER mit ${p.score} Punkten!`);
+                    showBanner(`🏆 ${p.name} GEWINNT HIGH FLYER!`);
+                    let winSound = localStorage.getItem('mkk_sound_win') || 'Gewonnen.wav';
+                    new Audio(winSound).play().catch(e => {});
+
+                    setTimeout(() => {
+                        hideBanner();
+                        activePlayers.forEach(pl => { pl.score = 0; pl.totalDarts = 0; });
+                        window.rugbyBallOwnerIdx = -1;
+                        currentPlayerIdx = 0; dartsThrownThisTurn = 0;
+                        updateHud();
+                    }, 5000);
+                    return;
+                }
+            } else {
+                logHistory(`${p.name} trifft T${hit.v}, hat aber keinen Ball! (Erst Bull treffen!)`);
+            }
+        } else {
+            logHistory(`${p.name}: ${hit.t} ${hit.v} (Keine Wertung im High Flyer)`);
+        }
+    }
+
+
   if (!isX01Win) {
     try {
       let soundFile = "";
@@ -1985,6 +2434,12 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
   updateHud();
 
  if (dartsThrownThisTurn >= 3) { 
+
+
+        isProcessingTurnChange = true; // <-- NEU: Blockiert sofort weitere Würfe & Preller!
+
+
+
     // --- NEU: LOW-SCORE STRAFE AM RUNDENENDE PRÜFEN ---
     if (currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') {
         // Berechnen, wie viele Punkte in dieser Runde erzielt wurden
