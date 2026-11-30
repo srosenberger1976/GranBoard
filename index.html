@@ -981,16 +981,64 @@ body {
             </div>
 
         </div>
+
+            <!-- LED-RING TESTBEREICH -->
+            <div class="section-box" style="padding: 15px; margin-top: 15px; border: 1px solid var(--accent-cyan);">
+                <div class="section-title" style="font-size: 15px; margin-bottom: 10px;">
+                    <i class="fa-solid fa-lightbulb"></i> LED-Ring Test (Board muss verbunden sein)
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
+                    <button type="button" onclick="testGranboardLed('triple')" style="margin: 0; padding: 10px; font-size: 12px; background: rgba(255, 170, 0, 0.2); border: 1px solid var(--accent-gold); color: var(--accent-gold); font-weight: bold; cursor: pointer;">
+                        TEST: TRIPLE
+                    </button>
+                    <button type="button" onclick="testGranboardLed('bull')" style="margin: 0; padding: 10px; font-size: 12px; background: rgba(255, 0, 85, 0.2); border: 1px solid #ff0055; color: #ff0055; font-weight: bold; cursor: pointer;">
+                        TEST: BULL
+                    </button>
+                    <button type="button" onclick="testGranboardLed('green')" style="margin: 0; padding: 10px; font-size: 12px; background: rgba(57, 255, 20, 0.2); border: 1px solid var(--accent-green); color: var(--accent-green); font-weight: bold; cursor: pointer;">
+                        TEST: BALLKLAU
+                    </button>
+                    <button type="button" onclick="testGranboardLed('180')" style="margin: 0; padding: 10px; font-size: 12px; background: rgba(0, 240, 255, 0.2); border: 1px solid var(--accent-cyan); color: var(--accent-cyan); font-weight: bold; cursor: pointer;">
+                        TEST: 180 / SIEG
+                    </button>
+                    <button type="button" onclick="testGranboardLed('off')" style="margin: 0; padding: 10px; font-size: 12px; background: rgba(255, 51, 51, 0.2); border: 1px solid #ff3333; color: #ff5555; font-weight: bold; cursor: pointer;">
+                        RING AUS
+                    </button>
+                </div>
+            </div>
+
+
+
         <button type="button" onclick="closeSettingsModal()" class="btn-primary" style="margin-top: 15px; padding: 14px; cursor: pointer;">
             SPEICHERN & SCHLIESSEN
         </button>
     </div>
 </div>
 
-<script>
-function openSettingsModal() { document.getElementById('settings-db-modal').classList.add('open'); }
-function closeSettingsModal() { document.getElementById('settings-db-modal').classList.remove('open'); }
-</script>
+    <script>
+        function openSettingsModal() { document.getElementById('settings-db-modal').classList.add('open'); }
+        function closeSettingsModal() { document.getElementById('settings-db-modal').classList.remove('open'); }
+
+
+
+
+
+        async function testGranboardLed(type) {
+            if (!window.granboardWriteChar) {
+                alert("Bitte verbinde zuerst oben rechts das GranBoard via Bluetooth!");
+                return;
+            }
+            if (type === 'off') {
+                await window.granboardWriteChar.writeValue(new Uint8Array(16).fill(0x00));
+            } else if (type === '180' && window.triggerGranboardWinLed) {
+                window.triggerGranboardWinLed(); // Startet jetzt den neuen 6x Sieg-Blitz!
+            } else if (window.triggerGranboardHitLed) {
+                window.triggerGranboardHitLed(type);
+            }
+        }
+
+
+    </script>
+
 
 
 
@@ -2186,7 +2234,12 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
             "Das war knapp! Also... knapp neben der ganzen Dartscheibe. (0,20 €)"
         ];
         const zufallSpruch = missSprüche[Math.floor(Math.random() * missSprüche.length)];
-        logHistory(`💰 ${p.name}: ${zufallSpruch}`);
+        logHistory(`💸 ${p.name}: ${zufallSpruch}`);
+
+            if (window.triggerGranboardHitLed) window.triggerGranboardHitLed('penalty');
+
+
+
     }
 }
 
@@ -2252,7 +2305,8 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
   logHistory(` 🏆 ${p.name} gewinnt das Cricket-Leg!`); 
   showBanner(`${p.name} SIEGT!`);
   renderMembersListSidebar();
-  
+              if (window.triggerGranboardWinLed) window.triggerGranboardWinLed();
+
   // 1. Sound sofort abspielen, solange das Sieger-Popup aktiv ist
   let winSound = localStorage.getItem('mkk_sound_win') || 'Gewonnen.wav';
   new Audio(winSound).play().catch(e => console.log("Audio blockiert:", e));
@@ -2339,6 +2393,13 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
       dartsThrownThisTurn = 3; 
     } else {
       p.score = potentialScore;
+
+        // Checkout-Alarm, wenn Spieler neu in den Finish-Bereich (<= 170) kommt
+        if (p.score > 0 && p.score <= 170 && (p.score + pointsToSubtract) > 170 && window.triggerGranboardHitLed) {
+            window.triggerGranboardHitLed('checkout');
+        }
+
+
     }
  
     if(p.score === 0 && !isX01Bust && pointsToSubtract > 0) { 
@@ -2350,6 +2411,9 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
       logHistory(` 🏆 ${p.name} gewinnt das X01-Leg für Team ${p.team}!`); 
       showBanner(`${p.name} SIEGT!`); 
       renderMembersListSidebar();
+
+            if (window.triggerGranboardWinLed) window.triggerGranboardWinLed();
+
 
       let winSound = localStorage.getItem('mkk_sound_win') || 'Gewonnen.wav';
       new Audio(winSound).play().catch(e => {});
@@ -2438,6 +2502,11 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
                 isX01Win = true;
                 logHistory(`👑🔥 SHANGHAI! ${p.name} gewinnt sofort auf der ${aktuelleRunde}!`);
                 showBanner(`SHANGHAI! ${p.name} GEWINNT SOFORT!`);
+
+                    if (window.triggerGranboardWinLed) window.triggerGranboardWinLed();
+
+
+
                 let winSound = localStorage.getItem('mkk_sound_win') || 'Gewonnen.wav';
                 new Audio(winSound).play().catch(e => {});
 
@@ -2449,6 +2518,15 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
                 }, 5000);
                 return;
             }
+
+                // SHANGHAI-ALARM: 2 von 3 getroffen -> Spannung für den 3. Dart!
+                const trefferAnzahl = (p.shanghaiTurnHits[1] ? 1 : 0) + (p.shanghaiTurnHits[2] ? 1 : 0) + (p.shanghaiTurnHits[3] ? 1 : 0);
+                if (trefferAnzahl === 2 && dartsThrownThisTurn < 3 && window.triggerGranboardHitLed) {
+                    window.triggerGranboardHitLed('shanghai_alert');
+                }
+
+
+
         } else {
             logHistory(`${p.name}: Daneben (Ziel war ${aktuelleRunde})`);
         }
@@ -2462,6 +2540,11 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
                 const winner = [...activePlayers].sort((a, b) => b.score - a.score)[0];
                 logHistory(`🏆 SHANGHAI ENDE! ${winner.name} siegt mit ${winner.score} Punkten!`);
                 showBanner(`SIEGER: ${winner.name} (${winner.score} PKT)!`);
+
+                    if (window.triggerGranboardWinLed) window.triggerGranboardWinLed();
+
+
+
                 let winSound = localStorage.getItem('mkk_sound_win') || 'Gewonnen.wav';
                 new Audio(winSound).play().catch(e => {});
 
@@ -2489,6 +2572,12 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
                 window.rugbyBallOwnerIdx = currentPlayerIdx;
                 logHistory(`🏈 BALLKLAU! ${p.name} erobert den Ball über das Bullseye!`);
                 showBanner(`🏈 ${p.name} HAT DEN BALL!`);
+
+                if (window.triggerGranboardHitLed) window.triggerGranboardHitLed('green');
+
+
+
+
                 setTimeout(hideBanner, 1500);
             } else {
                 logHistory(`🏈 ${p.name} trifft erneut Bull (behält den Ball).`);
@@ -2505,6 +2594,10 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
                     isX01Win = true;
                     logHistory(`🏆 ${p.name} gewinnt HIGH FLYER mit ${p.score} Punkten!`);
                     showBanner(`🏆 ${p.name} GEWINNT HIGH FLYER!`);
+
+                    if (window.triggerGranboardWinLed) window.triggerGranboardWinLed();
+
+
                     let winSound = localStorage.getItem('mkk_sound_win') || 'Gewonnen.wav';
                     new Audio(winSound).play().catch(e => {});
 
@@ -2529,6 +2622,17 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
   if (!isX01Win) {
     try {
       let soundFile = "";
+
+
+            // Löst bei jedem Triple (m === 3) oder Bullseye (v === 25) im Spiel den Ring aus
+            if (!isX01Bust && window.triggerGranboardHitLed) {
+                if (hit.v === 25 || hit.m === 3) {
+                    window.triggerGranboardHitLed('highlight');
+                }
+            }
+
+
+
 
       if (isX01Bust) {
         soundFile = localStorage.getItem('mkk_sound_bust') || 'überworfen.wav';
@@ -2607,6 +2711,14 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
         // Berechnen, wie viele Punkte in dieser Runde erzielt wurden
         let erzieltePunkteInRunde = p.scoreAtStartOfTurn - p.score;
         
+
+            // Bei einer 180 den Regenbogen-Blitz auslösen
+            if (!isX01Bust && erzieltePunkteInRunde === 180 && window.triggerGranboardHitLed) {
+                window.triggerGranboardHitLed('180');
+            }
+
+
+
         // Wenn der Wurf ein Bust (Überworfen) war, setzen wir die erzielten Punkte auf 0
         if (isX01Bust) erzieltePunkteInRunde = 0;
 
@@ -2622,6 +2734,12 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
             ];
             const zufallLow = lowSprüche[Math.floor(Math.random() * lowSprüche.length)];
             logHistory(`💰 ${p.name}: ${zufallLow}`);
+
+
+            if (window.triggerGranboardHitLed) window.triggerGranboardHitLed('penalty');
+
+
+
         }
     }
     // --- ENDE LOW-SCORE STRAFE ---
@@ -2798,29 +2916,54 @@ async function connectToGranBoard() {
         
         await characteristic.startNotifications();
 
-        // NEU: LED-Außenring beim Verbinden sauber starten (Regenbogen-Lauflicht / Neon-Ring)
+           // 1. LED-Außenring beim Verbinden sauber abschalten (doppelter Reset für sicheren Stopp)
         try {
             const characteristics = await service.getCharacteristics();
             const writeChar = characteristics.find(c => c.properties.write || c.properties.writeWithoutResponse);
             if (writeChar) {
                 window.granboardWriteChar = writeChar;
-
-
+                await new Promise(r => setTimeout(r, 300));
+                await writeChar.writeValue(new Uint8Array(16).fill(0x00));
+                await new Promise(r => setTimeout(r, 200));
+                await writeChar.writeValue(new Uint8Array(16).fill(0x00));
             }
         } catch (ledErr) {
             console.warn("LED-Ring-Steuerung nicht verfügbar:", ledErr);
         }
 
-// Lässt den echten LED-Ring am GranBoard bei einem Sieg im Regenbogen-Modus drehen
-async function triggerGranboardWinLed() {
-    if (!window.granboardWriteChar) return;
-    try {
-        const winSpin = new Uint8Array([0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01]);
-        await window.granboardWriteChar.writeValue(winSpin);
-    } catch (e) {
-        console.warn("Sieg-LED konnte nicht gesendet werden:", e);
-    }
-}
+             // 2. LED-Ring bei einem Sieg mehrfach aufblitzen lassen (5 Sekunden Stroboskop-Effekt)
+
+
+
+        window.triggerGranboardWinLed = async function() {
+            if (!window.granboardWriteChar) return;
+            try {
+                const winSpin = new Uint8Array([0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01]);
+
+                // Startet die Animation 3-mal hintereinander (ohne stopCmd, damit der Ring am Ende sicher ausgeht)
+                for (let i = 0; i < 3; i++) {
+                    await window.granboardWriteChar.writeValue(winSpin);
+                    if (i < 2) {
+                        await new Promise(r => setTimeout(r, 1600)); // Wartet 1,6 Sek. bis zum nächsten Aufblitzen
+                    }
+                }
+            } catch (e) {
+                console.warn("Sieg-LED konnte nicht gesendet werden:", e);
+            }
+        };
+
+
+
+        // 3. LED-Ring bei Highlights (Triple, Bull, 180, Ballklau) drehen lassen
+        window.triggerGranboardHitLed = async function(type) {
+            if (!window.granboardWriteChar) return;
+            try {
+                const animCmd = new Uint8Array([0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01]);
+                await window.granboardWriteChar.writeValue(animCmd);
+            } catch (e) {
+                console.warn("Treffer-LED konnte nicht gesendet werden:", e);
+            }
+        };
 
 
         characteristic.addEventListener('characteristicvaluechanged', (e) => {
