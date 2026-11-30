@@ -324,25 +324,27 @@ body {
             text-shadow: 0 0 8px var(--accent-gold);
         }
 
-        /* Banner for Next Player / Pull Darts */
-        #action-banner {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            background: linear-gradient(135deg, #ff0055 0%, #990000 100%);
-            padding: 20px 50px;
-            border-radius: 10px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 32px;
-            font-weight: 900;
-            color: #fff;
-            border: 3px solid #ff3333;
-            box-shadow: 0 0 40px rgba(255,0,85,0.6);
-            text-align: center;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 100;
-        }
-        #action-banner.show { transform: translate(-50%, -50%) scale(1); }
+#action-banner {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, #ff0055 0%, #990000 100%);
+    padding: 4vh 5vw;
+    width: 85vw;
+    max-width: 1400px;
+    border-radius: 24px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 6.5vw;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    border: 6px solid #ff3333;
+    box-shadow: 0 0 80px rgba(255,0,85,0.85), inset 0 0 30px rgba(255,255,255,0.2);
+    text-align: center;
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 100000;
+}
+#action-banner.show { transform: translate(-50%, -50%) scale(1); }
 
         /* Player Rotation Grid at bottom */
         .hud-bottom {
@@ -371,35 +373,29 @@ body {
         .player-card .p-score { font-family: 'Orbitron', sans-serif; color: var(--accent-cyan); font-size: 20px; }
    
 
-/* Riesiges Treffer-Pop-up mit solidem Kasten-Hintergrund */
 .hit-popup {
- position: fixed;
- top: 50%;
- left: 50%;
- /* Startzustand: Nach unten verschoben, klein und unsichtbar */
- transform: translate(-50%, -20%) scale(0.1);
- font-family: 'Orbitron', sans-serif;
- font-size: 200px; /* Perfekte Größe, damit der Kasten nicht den ganzen Bildschirm blockiert */
- font-weight: 900;
- color: #39ff14; /* Pures, sattes Neongrün */
- 
- /* DER KASTEN: Komplett blickdicht (0.95), extrem dunkel mit Cyberpunk-Rahmen */
- background: rgba(5, 7, 15, 0.98); 
- border: 4px solid #00f0ff; /* Stechender, cyanfarbener Rahmen */
- border-radius: 20px;
- padding: 20px 60px;
- min-width: 450px;
- text-align: center;
- 
- /* Extreme Leuchteffekte für Rahmen und Text für maximale Sichtbarkeit */
- box-shadow: 0 0 50px rgba(0, 240, 255, 0.6), inset 0 0 30px rgba(0, 240, 255, 0.3);
- text-shadow: 0 0 25px rgba(57, 255, 20, 1), 0 0 50px rgba(57, 255, 20, 0.8);
- 
- z-index: 99999; /* Überlagert absolut alles */
- pointer-events: none;
- opacity: 0;
- transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -20%) scale(0.1);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16vw;
+    font-weight: 900;
+    color: #39ff14;
+    background: rgba(5, 7, 15, 0.98);
+    border: 6px solid #00f0ff;
+    border-radius: 28px;
+    padding: 3vh 6vw;
+    min-width: 55vw;
+    text-align: center;
+    box-shadow: 0 0 80px rgba(0, 240, 255, 0.7), inset 0 0 40px rgba(0, 240, 255, 0.3);
+    text-shadow: 0 0 30px rgba(57, 255, 20, 1), 0 0 60px rgba(57, 255, 20, 0.8);
+    z-index: 99999;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
+
 
 /* Zielzustand: Schießt voll deckend in den Fokus */
 .hit-popup.show {
@@ -653,20 +649,19 @@ body {
 
 <body>
 
-<!-- BUTTON ZUM ZURÜCKKEHREN INS HAUPTMENÜ (Im Spiel sichtbar) -->
-<button id="btn-back-to-menu" onclick="openMainMenu()" style="display: none; position: fixed; top: 20px; right: 30px; background: rgba(0, 240, 255, 0.15); border: 2px solid var(--accent-cyan); color: var(--accent-cyan); padding: 10px 20px; font-family: 'Orbitron', sans-serif; font-weight: bold; font-size: 14px; border-radius: 8px; cursor: pointer; z-index: 1000; box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);">
-    <i class="fa-solid fa-house"></i> HAUPTMENÜ
-</button>
-
-<!-- AKTIONS-BUTTONS IM SPIEL (FEHLWURF & NÄCHSTER SPIELER FÜR BOARDS OHNE OUT-SENSOR) -->
-<div id="ingame-action-controls" style="display: none; position: fixed; bottom: 25px; right: 30px; gap: 15px; z-index: 850;">
-    <button type="button" onclick="processHit('MISS')" style="width: auto; margin: 0; background: rgba(255, 51, 51, 0.2); border: 2px solid #ff3333; color: #ff5555; padding: 14px 22px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 15px; border-radius: 10px; cursor: pointer; box-shadow: 0 0 15px rgba(255, 51, 51, 0.3);">
+<!-- KOMPAKTE OBEN-RECHTS STEUERLEISTE IM SPIEL -->
+<div id="ingame-top-controls" style="display: none; position: fixed; top: 20px; right: 25px; gap: 10px; z-index: 1000; align-items: center;">
+    <button id="btn-back-to-menu" type="button" onclick="openMainMenu()" style="width: auto; margin: 0; background: rgba(0, 240, 255, 0.15); border: 2px solid var(--accent-cyan); color: var(--accent-cyan); padding: 9px 15px; font-family: 'Orbitron', sans-serif; font-weight: bold; font-size: 13px; border-radius: 8px; cursor: pointer; box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);">
+        <i class="fa-solid fa-house"></i> HAUPTMENÜ
+    </button>
+    <button type="button" onclick="processHit('MISS')" style="width: auto; margin: 0; background: rgba(255, 51, 51, 0.2); border: 2px solid #ff3333; color: #ff5555; padding: 9px 15px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 13px; border-radius: 8px; cursor: pointer; box-shadow: 0 0 12px rgba(255, 51, 51, 0.25);">
         <i class="fas fa-times-circle"></i> FEHLWURF (0)
     </button>
-    <button type="button" onclick="manualNextPlayer()" style="width: auto; margin: 0; background: linear-gradient(135deg, #0055ff 0%, #00d2ff 100%); border: none; color: #fff; padding: 14px 24px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 15px; border-radius: 10px; cursor: pointer; box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);">
+    <button type="button" onclick="manualNextPlayer()" style="width: auto; margin: 0; background: linear-gradient(135deg, #0055ff 0%, #00d2ff 100%); border: none; color: #fff; padding: 11px 16px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 13px; border-radius: 8px; cursor: pointer; box-shadow: 0 0 15px rgba(0, 210, 255, 0.35);">
         NÄCHSTER SPIELER <i class="fas fa-forward"></i>
     </button>
 </div>
+
 
 
 <!-- VERSTECKTE SYSTEM-FELDER (Für Spiellogik im Hintergrund) -->
@@ -771,7 +766,8 @@ body {
             <button type="button" class="game-card-btn" onclick="selectMainCategory('rugby')" style="background: linear-gradient(135deg, rgba(255,102,0,0.18) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #ff6600; color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,102,0,0.25); margin: 0;">
                 <i class="fas fa-football-ball" style="font-size: 36px; color: #ff6600; margin-bottom: 12px; display: block;"></i>
                 <span style="font-size: 22px; font-weight: 900; display: block; color: #ff6600;">HIGH FLYER</span>
-                <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Bull = Ball klauen • Jedes Triple = 7 Pkt!</span>
+<span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Bull = Master-Dart klauen • Jedes Triple = 7 Pkt!</span>
+
             </button>
 
         </div>
@@ -880,7 +876,8 @@ body {
 
         <!-- UNTERMENÜ E: HIGH FLYER -->
         <div id="sub-options-rugby" class="section-box" style="display: none; padding: 25px; border: 2px solid #ff6600;">
-            <label style="font-size: 15px; color: var(--accent-gold); font-weight: bold; margin-bottom: 15px;">ZIEL-PUNKTZAHL WÄHLEN (1 TOUCHDOWN = 7 PKT):</label>
+<label style="font-size: 15px; color: var(--accent-gold); font-weight: bold; margin-bottom: 15px;">ZIEL-PUNKTZAHL WÄHLEN (1 HIGH FLYER = 7 PKT):</label>
+
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
                 <button type="button" onclick="setOpt('rugby-target', '35', this)" style="padding: 22px 15px; font-family: 'Orbitron'; font-size: 17px; font-weight: bold; border-radius: 10px; cursor: pointer; background: rgba(0,240,255,0.25); border: 2px solid var(--accent-cyan); color: var(--accent-cyan);">
                     35 PUNKTE
@@ -1237,6 +1234,8 @@ document.addEventListener("DOMContentLoaded", () => {
  let activePlayers = [];
  let currentPlayerIdx = 0;
  let dartsThrownThisTurn = 0;
+let currentTurnThrows = [];
+
  let currentSessionMode = 'x01';
  let isProcessingTurnChange = false;
 
@@ -1594,12 +1593,11 @@ function toggleGameModeOptions() {
 function openMainMenu() {
     backToStep1();
     const dashboard = document.getElementById('main-dashboard');
-    const backBtn = document.getElementById('btn-back-to-menu');
-    const actionControls = document.getElementById('ingame-action-controls'); // <-- NEU
+    const topControls = document.getElementById('ingame-top-controls');
     if (dashboard) dashboard.style.display = 'flex';
-    if (backBtn) backBtn.style.display = 'none';
-    if (actionControls) actionControls.style.display = 'none'; // <-- NEU
+    if (topControls) topControls.style.display = 'none';
 }
+
 
 
 function manualNextPlayer() {
@@ -1621,6 +1619,8 @@ function manualNextPlayer() {
     
     isProcessingTurnChange = true;
     dartsThrownThisTurn = 0;
+    currentTurnThrows = [];
+
     currentPlayerIdx = (currentPlayerIdx + 1) % activePlayers.length;
     
     setTimeout(() => {
@@ -1743,12 +1743,16 @@ activePlayers.push({
 
 
 
- // --- NEU: STRAFKASSE VARIABLEN ---
- penalties: {
-    misses: 0,     // Anzahl Fehlwürfe
-    lowScores: 0,  // Anzahl Runden < 40 Punkte
-    gamesCount: 1  // Erste Spielgebühr direkt buchen (0,50€)
- },
+            // --- NEU: STRAFKASSE VARIABLEN (LÄDT BISHERIGE STÄNDE AUS DEM SPEICHER) ---
+            penalties: (() => {
+                const alt = ladeKasseDauerhaft()[pName] || { misses: 0, lowScores: 0, gamesCount: 0 };
+                return {
+                    misses: alt.misses,
+                    lowScores: alt.lowScores,
+                    gamesCount: alt.gamesCount + 1 // Zählt das neue Spiel direkt dazu (+0,50 €)
+                };
+            })(),
+
  // ---------------------------------
  cricketHits: (currentSessionMode === 'maxicricket') ? 
   {10:0,11:0,12:0,13:0,14:0,15:0,16:0,17:0,18:0,19:0,20:0,25:0} : 
@@ -1758,6 +1762,12 @@ activePlayers.push({
  }
  }
  if(activePlayers.length === 0) { return alert("Bitte wähle mindestens 1 Mitglied aus!"); }
+
+
+    speichereKasseDauerhaft();
+
+
+
     // NEU: Im Team-Modus Spieler abwechselnd nach Teams sortieren (T1, T2, T1, T2...)
     if (currentSessionMode === 'x01_teams') {
         const teamBuckets = {};
@@ -1786,6 +1796,8 @@ activePlayers.push({
 
 
  currentPlayerIdx = 0; dartsThrownThisTurn = 0;
+    currentTurnThrows = [];
+
  isProcessingTurnChange = false;
     window.rugbyBallOwnerIdx = -1;
 
@@ -1802,12 +1814,9 @@ document.getElementById('app-version-date').style.display = 'none';
 
     // --- HAUPTSEITE AUSBLENDEN & ZURÜCK-BUTTON ANZEIGEN ---
     const dashboard = document.getElementById('main-dashboard');
-    const backBtn = document.getElementById('btn-back-to-menu');
+    const topControls = document.getElementById('ingame-top-controls');
     if (dashboard) dashboard.style.display = 'none';
-    if (backBtn) backBtn.style.display = 'block';
-    const actionControls = document.getElementById('ingame-action-controls');
-    if (actionControls) actionControls.style.display = 'flex';
-
+    if (topControls) topControls.style.display = 'flex';
 
 
 
@@ -1833,6 +1842,12 @@ document.getElementById('app-version-date').style.display = 'none';
 function updateHud() {
  if (activePlayers.length === 0) return;
  
+    // Sicherheits-Reset: Wenn eine neue Aufnahme startet (0 Pfeile geworfen), Liste zwingend leeren!
+    if (dartsThrownThisTurn === 0) {
+        currentTurnThrows = [];
+    }
+
+
  const matrixHud = document.getElementById('cricket-matrix-hud');
  const rowsContainer = document.getElementById('cricket-rows-container');
  
@@ -1918,12 +1933,13 @@ function updateHud() {
         const ownerName = (ownerIdx >= 0 && activePlayers[ownerIdx]) ? activePlayers[ownerIdx].name : "NIEMAND (ANSTOSS!)";
 
         targetBannerHtml = `
-        <div style="background: ${hasBall ? 'rgba(57, 255, 20, 0.15)' : 'rgba(255, 102, 0, 0.15)'}; border: 3px solid ${hasBall ? '#39ff14' : '#ff6600'}; border-radius: 12px; padding: 15px; text-align: center; margin-bottom: 20px; font-family: 'Orbitron'; font-weight: 900;">
-            <span style="font-size: 15px; color: #ccc; letter-spacing: 2px; display: block;">HIGH FLYER (ZIEL: ${rugbyGoal} PKT) • BALLBESITZ: <strong style="color: #fff;">${ownerName}</strong></span>
-            <span style="font-size: 32px; color: ${hasBall ? '#39ff14' : '#ff6600'}; text-shadow: 0 0 20px ${hasBall ? '#39ff14' : '#ff6600'}; display: block; margin-top: 6px;">
-                ${hasBall ? '🏈 DU HAST DEN BALL! WIRF AUF TRIPLE (+7 PKT)!' : '🎯 TRIFF DAS BULLSEYE UM DEN BALL ZU KLAUEN!'}
-            </span>
-        </div>`;
+            <div style="background: ${hasBall ? 'rgba(57, 255, 20, 0.15)' : 'rgba(255, 102, 0, 0.15)'}; border: 3px solid ${hasBall ? '#39ff14' : '#ff6600'}; border-radius: 12px; padding: 15px; text-align: center; margin-bottom: 20px; font-family: 'Orbitron'; font-weight: 900;">
+                <span style="font-size: 15px; color: #ccc; letter-spacing: 2px; display: block;">HIGH FLYER (ZIEL: ${rugbyGoal} PKT) • MASTER-DART: <strong style="color: #fff;">${ownerName}</strong></span>
+                <span style="font-size: 32px; color: ${hasBall ? '#39ff14' : '#ff6600'}; text-shadow: 0 0 20px ${hasBall ? '#39ff14' : '#ff6600'}; display: block; margin-top: 6px;">
+                    ${hasBall ? '🎯 DU HAST DEN MASTER-DART! WIRF AUF TRIPLE (+7 PKT)!' : '🎯 TRIFF DAS BULLSEYE UM DEN PFEIL ZU KLAUEN!'}
+                </span>
+            </div>`;
+
     }
 
 
@@ -2095,6 +2111,46 @@ function updateHud() {
       nameFontSize = "5.5vw"; 
     }
    
+    // Live-Anzeige der 3 Pfeile & verbleibenden Würfe bauen
+    let rundenSumme = currentTurnThrows.reduce((sum, item) => sum + item.pts, 0);
+    let uebrigePfeile = Math.max(0, 3 - currentTurnThrows.length);
+    let dartSlotsHtml = `<div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 1.5vh; flex-wrap: wrap;">`;
+
+    for (let d = 0; d < 3; d++) {
+        const throwObj = currentTurnThrows[d];
+        if (throwObj) {
+            // Geworfener Dart -> farbig leuchtend anzeigen
+            let slotColor = "#00f0ff"; // Single = Cyan
+            if (throwObj.v === 0) slotColor = "#ff3333"; // Miss = Rot
+            else if (throwObj.v === 25) slotColor = "#ff0055"; // Bull = Pink
+            else if (throwObj.m === 3) slotColor = "#ffaa00"; // Triple = Gold
+            else if (throwObj.m === 2) slotColor = "#39ff14"; // Double = Grün
+
+            dartSlotsHtml += `
+                <div style="min-width: 95px; padding: 8px 14px; border-radius: 8px; background: rgba(0,0,0,0.65); border: 2px solid ${slotColor}; box-shadow: 0 0 12px ${slotColor}55; color: ${slotColor}; font-size: 1.5vw; min-font-size: 15px; font-weight: 900;">
+                    ${throwObj.label}
+                </div>`;
+        } else {
+            // Noch verfügbarer Dart -> gedimmt anzeigen
+            dartSlotsHtml += `
+                <div style="min-width: 95px; padding: 8px 14px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px dashed #445; color: #6b7c96; font-size: 1.2vw; min-font-size: 13px; font-weight: bold;">
+                    <i class="fa-solid fa-location-arrow" style="margin-right: 4px;"></i> PFEIL ${d + 1}
+                </div>`;
+        }
+    }
+
+    // Anzeige für Rundensumme & Restpfeile rechts daneben
+    dartSlotsHtml += `
+        <div style="margin-left: 10px; padding: 8px 14px; border-radius: 8px; background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.3); color: #fff; font-size: 1.2vw; min-font-size: 13px; text-align: left;">
+            <span style="color: #aaa; font-size: 11px; display: block;">RUNDE: <strong style="color: var(--accent-gold); font-size: 15px;">${rundenSumme}</strong></span>
+            <span style="color: var(--accent-cyan); font-size: 11px; font-weight: bold;">${uebrigePfeile === 0 ? 'AUFNAHME ENDE' : `NOCH ${uebrigePfeile} PFEIL${uebrigePfeile > 1 ? 'E' : ''}`}</span>
+        </div>
+    </div>`;
+
+
+
+
+
     // 3. GENERIERUNG DER FOCUS-CARD
     mainFocusCardHtml = `
     <div style="flex-grow: 1; width: 100%; height: 65vh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; background: rgba(15, 20, 38, 0.7); border: 4px solid var(--accent-cyan); box-shadow: 0 0 40px rgba(0,240,255,0.4); border-radius: 16px; padding: 2vh 2vw; text-align: center; box-sizing: border-box; overflow: hidden;">
@@ -2112,6 +2168,10 @@ function updateHud() {
           RESTLICHE PUNKTE
         </div>
         ${lockNoticeHtml}
+
+            ${dartSlotsHtml}
+
+
       </div>
     </div>`;
   }
@@ -2166,6 +2226,8 @@ function updateHud() {
  </div>
  <div class="open-targets-hint">Offene Felder: <strong>${openFieldsText}</strong></div>
  </div>
+                    <div>${dartSlotsHtml}</div>
+
  <div style="font-size: 5vw; font-weight: 900; color: var(--accent-green); text-shadow: 0 0 30px rgba(57,255,20,0.6); line-height: 1; flex-shrink: 0;">
  ${currentPlayer.score}<span style="font-size: 1.5vw; color: #aaa; font-weight: normal; margin-left: 5px;">PTS</span>
  </div>
@@ -2236,6 +2298,14 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
         const zufallSpruch = missSprüche[Math.floor(Math.random() * missSprüche.length)];
         logHistory(`💸 ${p.name}: ${zufallSpruch}`);
 
+
+                        // Merkt sich die Fehlwurf-Strafe für die saubere Anzeige am Rundenende
+            if (!p.pendingPenalties) p.pendingPenalties = [];
+            p.pendingPenalties.push({ amount: "0,20 €", quote: zufallSpruch });
+            if (window.triggerGranboardHitLed) window.triggerGranboardHitLed('penalty');
+
+
+
             if (window.triggerGranboardHitLed) window.triggerGranboardHitLed('penalty');
 
 
@@ -2254,8 +2324,19 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
   dartsThrownThisTurn++; 
   p.totalDarts++; 
  
-  // 3D-Treffer-Animation starten
-  animateSegmentHit(hit.v, hit.m);
+    // Treffer-Label für die 3-Dart-Anzeige speichern (z. B. T20, D16, BULL, MISS)
+    let shortHitLabel = `${hit.m === 3 ? 'T' : (hit.m === 2 ? 'D' : 'S')}${hit.v}`;
+    if (hit.v === 25) shortHitLabel = (hit.m === 2) ? 'D-BULL' : 'BULL';
+    if (hit.v === 0) shortHitLabel = 'MISS';
+    currentTurnThrows.push({ label: shortHitLabel, pts: points, m: hit.m, v: hit.v });
+
+
+    // 3D-Treffer-Animation starten (im High Flyer nicht bei Ballklau/Touchdown, damit kein Doppel-Popup entsteht)
+    const isHighFlyerAction = (currentSessionMode === 'rugby' && (hit.v === 25 || (hit.m === 3 && window.rugbyBallOwnerIdx === currentPlayerIdx)));
+    if (!isHighFlyerAction) {
+        animateSegmentHit(hit.v, hit.m);
+    }
+
 
   // Hilfsvariablen für die Sound-Ausgabe
   let isX01Bust = false;
@@ -2565,30 +2646,38 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
     else if (currentSessionMode === 'rugby') {
         const rugbyGoal = parseInt(document.getElementById('rugby-target')?.value) || 35;
         if (typeof window.rugbyBallOwnerIdx !== 'number') window.rugbyBallOwnerIdx = -1;
+        window.highFlyerBannerActive = false;
+
+
+      
+
+
+
+
 
         if (hit.v === 25) {
-            // Bullseye getroffen -> Ball erobert / geklaut!
+            // Bullseye getroffen -> Master-Dart erobert / geklaut!
             if (window.rugbyBallOwnerIdx !== currentPlayerIdx) {
                 window.rugbyBallOwnerIdx = currentPlayerIdx;
-                logHistory(`🏈 BALLKLAU! ${p.name} erobert den Ball über das Bullseye!`);
-                showBanner(`🏈 ${p.name} HAT DEN BALL!`);
+                logHistory(`🎯 PFEILKLAU! ${p.name} erobert den Master-Dart über das Bullseye!`);
+                showBanner(`🎯 ${p.name} HAT DEN PFEIL!`);
+                window.highFlyerBannerActive = true;
 
                 if (window.triggerGranboardHitLed) window.triggerGranboardHitLed('green');
 
-
-
-
                 setTimeout(hideBanner, 1500);
             } else {
-                logHistory(`🏈 ${p.name} trifft erneut Bull (behält den Ball).`);
+                logHistory(`🎯 ${p.name} trifft erneut Bull (behält den Master-Dart).`);
             }
         } else if (hit.m === 3) {
-            // Triple getroffen -> Zählt nur, wenn der Spieler den Ball hat!
+            // Triple getroffen -> Zählt nur, wenn der Spieler den Master-Dart hat!
             if (window.rugbyBallOwnerIdx === currentPlayerIdx) {
                 p.score += 7;
-                logHistory(`🔥 TOUCHDOWN! ${p.name} trifft T${hit.v} (+7 PKT -> ${p.score}/${rugbyGoal})`);
-                showBanner(`🏈 TOUCHDOWN! +7 PKT!`);
+                logHistory(`🚀 HIGH FLYER! ${p.name} trifft T${hit.v} (+7 PKT -> ${p.score}/${rugbyGoal})`);
+                showBanner(`🚀 HIGH FLYER! +7 PKT!`);
+                window.highFlyerBannerActive = true;
                 setTimeout(hideBanner, 1200);
+
 
                 if (p.score >= rugbyGoal) {
                     isX01Win = true;
@@ -2733,10 +2822,16 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
                 "Sicherheits-Darts geworfen? Das kostet! (0,10 €)"
             ];
             const zufallLow = lowSprüche[Math.floor(Math.random() * lowSprüche.length)];
-            logHistory(`💰 ${p.name}: ${zufallLow}`);
+            logHistory(`💩 ${p.name}: ${zufallLow}`);
 
 
+                        if (!p.pendingPenalties) p.pendingPenalties = [];
+            p.pendingPenalties.push({ amount: "0,10 €", quote: zufallLow });
             if (window.triggerGranboardHitLed) window.triggerGranboardHitLed('penalty');
+
+
+
+
 
 
 
@@ -2752,69 +2847,138 @@ if ((currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') && hit.
 
 
 
-
-
-
-
-
-
-
-
-
-
-if (currentSessionMode === 'split') {
-      
-      // KORREKTUR: Name zusammengeschrieben, damit JavaScript nicht abstürzt!
-      const hatteTreffer = p.roundHitsThisTurn > 0;
-      
-      if (!hatteTreffer) {
-        // Zeitverzögerte Explosion nur, wenn wirklich KEIN Treffer in der aktiven Runde vorlag
-        setTimeout(() => {
-          const altePunktzahl = p.score;
-          p.score = Math.round(p.score / 2);
-
-          const exploContainer = document.createElement('div');
-          exploContainer.className = 'split-explosion-overlay';
-          exploContainer.innerHTML = `<div class="explosion-number">${altePunktzahl}<br><span style="font-size:4vw; color:#fff;"> ZERPLATZT AUF ${p.score} </span></div>`;
-          document.body.appendChild(exploContainer);
-
-          let bustSound = localStorage.getItem('mkk_sound_bust') || 'überworfen.wav';
-          new Audio(bustSound).play().catch(e => {});
-
-          setTimeout(() => { 
-            if(exploContainer) exploContainer.remove(); 
-          }, 2000);
-
-          logHistory(` 💥 Keine Treffer! ${p.name} fällt auf ${p.score}`);
-          updateHud();
-        }, 1200);
-        
-        // Spielerwechsel nach der Explosion (3,5 Sekunden)
-        setTimeout(() => {
-          p.roundHitsThisTurn = 0; 
-          triggerTurnChange();
-        }, 3500);
-
-      } else {
-        // Ein Treffer lag vor! Keine Explosion, Werte bleiben sicher erhalten
-        logHistory(` 👍 Runde beendet. ${p.name} sichert sich ${p.score} Punkte!`);
-        updateHud();
-        
-        // Normaler Spielerwechsel nach 2 Sekunden
-        setTimeout(() => {
-          p.roundHitsThisTurn = 0; 
-          triggerTurnChange();
-        }, 2000);
-      }
-    } else {
-      // Normaler Spielerwechsel für X01 und Cricket
-      setTimeout(() => {
-        triggerTurnChange();
-      }, 2000);
+    if (currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') {
+        speichereKasseDauerhaft();
     }
-  }
+
+    if (currentSessionMode === 'split') {
+        const hatteTreffer = p.roundHitsThisTurn > 0;
+
+        if (!hatteTreffer) {
+            setTimeout(() => {
+                const altePunktzahl = p.score;
+                p.score = Math.round(p.score / 2);
+
+                const exploContainer = document.createElement('div');
+                exploContainer.className = 'split-explosion-overlay';
+                exploContainer.innerHTML = `<div class="explosion-number">${altePunktzahl}<br><span style="font-size:4vw; color:#fff;"> ZERPLATZT AUF ${p.score} </span></div>`;
+                document.body.appendChild(exploContainer);
+
+                let bustSound = localStorage.getItem('mkk_sound_bust') || 'überworfen.wav';
+                new Audio(bustSound).play().catch(e => {});
+
+                setTimeout(() => {
+                    if (exploContainer) exploContainer.remove();
+                }, 2000);
+
+                logHistory(`💥 Keine Treffer! ${p.name} fällt auf ${p.score}`);
+                updateHud();
+            }, 1200);
+
+            setTimeout(() => {
+                p.roundHitsThisTurn = 0;
+                triggerTurnChange();
+            }, 3500);
+        } else {
+            logHistory(`🔒 Runde beendet. ${p.name} sichert sich ${p.score} Punkte!`);
+            updateHud();
+
+            setTimeout(() => {
+                p.roundHitsThisTurn = 0;
+                triggerTurnChange();
+            }, 2000);
+        }
+    } else if (currentSessionMode === 'x01' || currentSessionMode === 'x01_teams') {
+        const rundenGesamt = isX01Bust ? 0 : Math.max(0, p.scoreAtStartOfTurn - p.score);
+        const wuerfeText = currentTurnThrows.map(t => t.label).join('  •  ');
+        const strafenListe = p.pendingPenalties || [];
+        p.pendingPenalties = [];
+
+        // 1. Nach 1,1 Sek.: Runden-Zusammenfassung (1,8 Sek. sichtbar)
+        setTimeout(() => {
+            let roundModal = document.getElementById('round-summary-popup');
+            if (!roundModal) {
+                roundModal = document.createElement('div');
+                roundModal.id = 'round-summary-popup';
+                roundModal.style.cssText = `
+                    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+                    background: rgba(8, 11, 22, 0.98); border: 6px solid var(--accent-gold);
+                    box-shadow: 0 0 80px rgba(255, 170, 0, 0.7); border-radius: 26px;
+                    padding: 4vh 5vw; text-align: center; z-index: 99998;
+                    font-family: 'Orbitron', sans-serif; pointer-events: none;
+                    opacity: 0; transition: all 0.25s ease-out; width: 82vw; max-width: 1300px;
+                `;
+                document.body.appendChild(roundModal);
+            }
+
+            const hauptFarbe = isX01Bust ? '#ff3333' : 'var(--accent-gold)';
+            roundModal.style.borderColor = hauptFarbe;
+            roundModal.innerHTML = `
+                <div style="font-size: 2.6vw; color: #ccc; letter-spacing: 3px; margin-bottom: 1.5vh; text-transform: uppercase; font-weight: bold;">
+                    ${p.name}
+                </div>
+                <div style="font-size: 4.5vw; color: var(--accent-cyan); font-weight: 900; margin-bottom: 2vh; letter-spacing: 4px;">
+                    ${wuerfeText}
+                </div>
+                <div style="font-size: 11vw; font-weight: 900; color: ${hauptFarbe}; text-shadow: 0 0 40px ${hauptFarbe}; line-height: 1;">
+                    ${isX01Bust ? 'BUST!' : `${rundenGesamt} PKT`}
+                </div>
+            `;
+
+            requestAnimationFrame(() => {
+                roundModal.style.opacity = '1';
+                roundModal.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+
+            setTimeout(() => {
+                roundModal.style.opacity = '0';
+                roundModal.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            }, 1800);
+        }, 1100);
+
+        // 2. Falls Strafen vorliegen: Ab 3,1 Sek. das Feuerwerk-Pop-up für 3,2 Sek. zeigen
+        let wechselVerzoegerung = 3100;
+
+        if (strafenListe.length > 0) {
+            let gesamtCent = 0;
+            strafenListe.forEach(s => {
+                if (s.amount.includes("0,20")) gesamtCent += 20;
+                if (s.amount.includes("0,10")) gesamtCent += 10;
+            });
+            const betragFormat = (gesamtCent / 100).toFixed(2).replace('.', ',') + " €";
+            const letzterSpruch = strafenListe[strafenListe.length - 1].quote;
+
+            setTimeout(() => {
+                if (typeof showPenaltyFireworkPopup === 'function') {
+                    showPenaltyFireworkPopup(p.name, betragFormat, letzterSpruch);
+                }
+            }, 3100);
+
+            wechselVerzoegerung = 6500;
+        }
+
+        // 3. Erst ganz am Schluss "PFEILE RAUSZIEHEN!" starten
+        setTimeout(() => {
+            triggerTurnChange();
+        }, wechselVerzoegerung);
+
+    } else {
+        // Wenn im High Flyer gerade "HAT DEN BALL!" oder "TOUCHDOWN!" läuft, erst 2,6 Sek. abwarten
+        const delayOtherModes = window.highFlyerBannerActive ? 2600 : 2000;
+        window.highFlyerBannerActive = false;
+        setTimeout(() => {
+            triggerTurnChange();
+        }, delayOtherModes);
+    }
+
+
+
+
+
 }
 
+
+}
 
 function triggerTurnChange() {
   // HIER ALS ERSTE ZEILE EINFÜGEN:
@@ -2827,6 +2991,10 @@ function triggerTurnChange() {
             
             setTimeout(() => {
                 dartsThrownThisTurn = 0;
+
+        currentTurnThrows = [];
+
+
                 // Zum nächsten Spieler wechseln (rotiert bei Erreichen des Endes automatisch zu Spieler 1)
                 currentPlayerIdx = (currentPlayerIdx + 1) % activePlayers.length;
                 
@@ -2873,6 +3041,88 @@ function triggerTurnChange() {
             logBox.innerHTML = `<div>${text}</div>` + logBox.innerHTML;
         }
 
+
+// Lustiges XXL-Straf-Pop-up mit Neon-Feuerwerk
+function showPenaltyFireworkPopup(playerName, amountText, funnyQuote) {
+    // 1. Feuerwerk-Funken Container erstellen
+    const fwContainer = document.createElement('div');
+    fwContainer.style.cssText = `
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        pointer-events: none; z-index: 100001; overflow: hidden;
+    `;
+    document.body.appendChild(fwContainer);
+
+    const colors = ['#ff0055', '#ffaa00', '#00f0ff', '#39ff14', '#b026ff', '#ffffff'];
+    
+    // 45 bunte Feuerwerks-Partikel aus der Mitte schießen lassen
+    for (let i = 0; i < 45; i++) {
+        const spark = document.createElement('div');
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const angle = (Math.PI * 2 * i) / 45 + (Math.random() * 0.2);
+        const velocity = 180 + Math.random() * 380; // Flugweite in Pixeln
+        const destX = Math.cos(angle) * velocity;
+        const destY = Math.sin(angle) * velocity;
+        const size = 8 + Math.random() * 10;
+
+        spark.style.cssText = `
+            position: absolute; top: 50%; left: 50%;
+            width: ${size}px; height: ${size}px; border-radius: 50%;
+            background: ${color}; box-shadow: 0 0 15px ${color}, 0 0 30px ${color};
+            transform: translate(-50%, -50%) scale(1);
+            transition: transform 1.2s cubic-bezier(0.1, 0.8, 0.3, 1), opacity 1.2s ease-out;
+        `;
+        fwContainer.appendChild(spark);
+
+        requestAnimationFrame(() => {
+            spark.style.transform = `translate(calc(-50% + ${destX}px), calc(-50% + ${destY}px)) scale(0.1)`;
+            spark.style.opacity = '0';
+        });
+    }
+
+    // 2. XXL-Straf-Kasten einblenden
+    const modal = document.createElement('div');
+    modal.style.cssText = `
+        position: fixed; top: 50%; left: 50%;
+        transform: translate(-50%, -50%) scale(0.3) rotate(-4deg);
+        background: rgba(15, 5, 12, 0.97); border: 6px solid #ff0055;
+        box-shadow: 0 0 80px rgba(255, 0, 85, 0.85), inset 0 0 30px rgba(255, 170, 0, 0.3);
+        border-radius: 26px; padding: 3.5vh 5vw; width: 82vw; max-width: 1200px;
+        text-align: center; z-index: 100002; font-family: 'Orbitron', sans-serif;
+        pointer-events: none; opacity: 0;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    `;
+
+    modal.innerHTML = `
+        <div style="font-size: 2.5vw; color: var(--accent-gold); font-weight: 900; letter-spacing: 3px; margin-bottom: 1vh;">
+            🎆 STRAFKASSE KLINGELT! 🎆
+        </div>
+        <div style="font-size: 4.5vw; color: #fff; font-weight: 900; margin-bottom: 1vh;">
+            ${playerName}
+        </div>
+        <div style="font-size: 8.5vw; color: #ff0055; font-weight: 900; text-shadow: 0 0 35px #ff0055; line-height: 1.05; margin: 1vh 0;">
+            + ${amountText}
+        </div>
+        <div style="font-size: 2.2vw; color: var(--accent-cyan); font-family: 'Rajdhani', sans-serif; font-weight: bold; margin-top: 1.5vh;">
+            „${funnyQuote}“
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    requestAnimationFrame(() => {
+        modal.style.opacity = '1';
+        modal.style.transform = 'translate(-50%, -50%) scale(1) rotate(0deg)';
+    });
+
+    // 3. Nach 3,2 Sekunden alles sauber wieder entfernen
+    setTimeout(() => {
+        modal.style.opacity = '0';
+        modal.style.transform = 'translate(-50%, -50%) scale(0.7)';
+        setTimeout(() => {
+            modal.remove();
+            fwContainer.remove();
+        }, 300);
+    }, 3200);
+}
 
 
 
@@ -3197,84 +3447,94 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-
-
-
-
-
-
 function zeigeKassenAbrechnung() {
-  // Falls die Abrechnung in einem Modal oder einem Alert-Bereich angezeigt wird, 
-  // bauen wir hier eine dynamische Liste mit Lösch-Buttons pro Spieler.
-  
-  let html = `<div style="font-family:'Orbitron', sans-serif; color:#fff; padding:10px;">
-                <h3 style="color:var(--accent-gold); margin-bottom:15px; text-transform:uppercase;">Kassen-Abrechnung</h3>
-                <div style="display:flex; flex-direction:column; gap:10px; max-height:400px; overflow-y:auto;">`;
-  
-  let gesamtKasse = 0;
+    const kassenDaten = ladeKasseDauerhaft();
+    // Falls noch kein Spiel nach F5 gestartet wurde, Spieler aus dem Speicher laden
+    if (activePlayers.length === 0) {
+        Object.keys(kassenDaten).forEach((name, idx) => {
+            activePlayers.push({
+                memberId: idx,
+                name: name,
+                score: 501,
+                totalDarts: 0,
+                penalties: kassenDaten[name]
+            });
+        });
+    }
 
-  activePlayers.forEach((p, idx) => {
-    // Berechnung der Strafen (Misses: 0,20€, LowScores: 0,10€, Spielgebühr: 0,50€)
-    let missesKosten = p.penalties.misses * 0.20;
-    let lowKosten = p.penalties.lowScores * 0.10;
-    let spielGebuehr = p.penalties.gamesCount * 0.50;
-    let summeSpieler = missesKosten + lowKosten + spielGebuehr;
-    gesamtKasse += summeSpieler;
+    let html = `<div style="font-family: 'Orbitron', sans-serif; color:#fff; padding: 10px;">
+        <h3 style="color:var(--accent-gold); margin-bottom:15px; text-transform:uppercase;">Kassen-Abrechnung</h3>
+        <div style="display: flex; flex-direction: column; gap:10px; max-height:400px; overflow-y:auto;">`;
 
-    html += `
-      <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); padding:8px 12px; border-radius:6px;">
-        <div>
-          <span style="font-weight:bold; color:var(--accent-cyan);">${p.name}</span><br>
-          <span style="font-size:11px; color:#aaa;">Fehlwürfe: ${p.penalties.misses} | Low: ${p.penalties.lowScores} | Spiele: ${p.penalties.gamesCount}</span>
+    let gesamtKasse = 0;
+
+    activePlayers.forEach((p, idx) => {
+        let missesKosten = p.penalties.misses * 0.20;
+        let lowKosten = p.penalties.lowScores * 0.10;
+        let spielGebuehr = p.penalties.gamesCount * 0.50;
+        let summeSpieler = missesKosten + lowKosten + spielGebuehr;
+        gesamtKasse += summeSpieler;
+
+        html += `
+            <div style="display: flex; justify-content: space-between; align-items: center; background:rgba(255, 255, 255,0.03); border:1px solid rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 6px;">
+                <div>
+                    <span style="font-weight:bold; color:var(--accent-cyan);">${p.name}</span><br>
+                    <span style="font-size:11px; color:#aaa;">Fehlwürfe: ${p.penalties.misses} | Low: ${p.penalties.lowScores} | Spiele: ${p.penalties.gamesCount}</span>
+                </div>
+                <div style="display: flex; align-items: center; gap:15px;">
+                    <span style="font-weight:900; color:var(--accent-green);">${summeSpieler.toFixed(2)} €</span>
+                    <button type="button" onclick="setzeSpielerStrafeZurueck(${idx})" style="background:#ff3333; color:#fff; border:none; border-radius: 4px; padding: 4px 8px; font-weight: bold; cursor:pointer; font-size:12px;">X</button>
+                </div>
+            </div>`;
+    });
+
+    html += `</div>
+        <div style="margin-top: 20px; padding-top: 10px; border-top:2px solid var(--accent-cyan); text-align:right; font-size: 18px; font-weight:900;">
+            GESAMT: <span style="color:var(--accent-gold);">${gesamtKasse.toFixed(2)} €</span>
         </div>
-        <div style="display:flex; align-items:center; gap:15px;">
-          <span style="font-weight:900; color:var(--accent-green);">${summeSpieler.toFixed(2)} €</span>
-          <!-- Der Lösch-Button für diesen einzelnen Spieler -->
-          <button type="button" onclick="setzeSpielerStrafeZurueck(${idx})" style="background:#ff3333; color:#fff; border:none; border-radius:4px; padding:4px 8px; font-weight:bold; cursor:pointer; font-size:12px;">X</button>
-        </div>
-      </div>`;
-  });
+        <button onclick="schliesseKassenModal()" class="btn-primary" style="margin-top:15px; width:100%; padding: 10px;">Schließen</button>
+    </div>`;
 
-  html += `</div>
-           <div style="margin-top:20px; padding-top:10px; border-top:2px solid var(--accent-cyan); text-align:right; font-size:18px; font-weight:900;">
-             GESAMT: <span style="color:var(--accent-gold);">${gesamtKasse.toFixed(2)} €</span>
-           </div>
-           <button onclick="schliesseKassenModal()" class="btn-primary" style="margin-top:15px; width:100%; padding:10px;">Schließen</button>
-           </div>`;
-
-  // Hier wird das HTML in dein bestehendes Modal-Fenster injiziert
-  // Falls du ein Standard-Overlay nutzt, passen wir das hier an dein System an:
-  const modalBody = document.getElementById('members-list'); // Temporäre Nutzung des großen Modals für die Anzeige
-  if(modalBody) {
-    document.getElementById('player-selection-modal').classList.add('open');
-    modalBody.innerHTML = html;
-  }
+    const modalBody = document.getElementById('members-list');
+    if (modalBody) {
+        document.getElementById('player-selection-modal').classList.add('open');
+        modalBody.innerHTML = html;
+    }
 }
 
-// Hilfsfunktion zum Schließen des Abrechnungsfensters
 function schliesseKassenModal() {
-  document.getElementById('player-selection-modal').classList.remove('open');
-  renderMembersListSidebar(); // Setzt die normale Spielerliste wieder zurück
+    document.getElementById('player-selection-modal').classList.remove('open');
+    renderMembersListSidebar();
 }
 
+function speichereKasseDauerhaft() {
+    let kassenDaten = JSON.parse(localStorage.getItem('granboard_kasse_db') || '{}');
+    activePlayers.forEach(p => {
+        kassenDaten[p.name] = {
+            misses: p.penalties.misses,
+            lowScores: p.penalties.lowScores,
+            gamesCount: p.penalties.gamesCount
+        };
+    });
+    localStorage.setItem('granboard_kasse_db', JSON.stringify(kassenDaten));
+}
 
+function ladeKasseDauerhaft() {
+    return JSON.parse(localStorage.getItem('granboard_kasse_db') || '{}');
+}
 
-
-// Setzt die Strafen für einen einzelnen Spieler per Knopfdruck zurück
 function setzeSpielerStrafeZurueck(index) {
-  if (activePlayers[index]) {
-    const p = activePlayers[index];
-    
-    // Alle Zähler für die Strafkasse dieses Spielers auf 0 setzen
-    p.penalties.misses = 0;
-    p.penalties.lowScores = 0;
-    p.penalties.gamesCount = 0;
-    
-    logHistory(`Kasse für ${p.name} ausgeglichen (auf 0 gesetzt).`);
-    
-    // Die Ansicht sofort aktualisieren, damit das Geld verschwindet
-    zeigeKassenAbrechnung();
-  }
+    if (activePlayers[index]) {
+        const p = activePlayers[index];
+        p.penalties.misses = 0;
+        p.penalties.lowScores = 0;
+        p.penalties.gamesCount = 0;
+
+        speichereKasseDauerhaft();
+
+        logHistory(`💰 Kasse für ${p.name} ausgeglichen (auf 0 gesetzt).`);
+        zeigeKassenAbrechnung();
+    }
 }
 
 
