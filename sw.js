@@ -1,4 +1,4 @@
-const CACHE_NAME = 'granboard-v3'; // Version erhöht, damit das Handy das Update sofort lädt
+const CACHE_NAME = 'granboard-v4'; // Version erhöht, damit das Handy das Update sofort lädt
 const ASSETS = [
   './',
   './index.html',
