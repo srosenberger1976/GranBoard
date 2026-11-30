@@ -3618,6 +3618,32 @@ if ('serviceWorker' in navigator) {
 
 
 
+// ============================================================================
+// DISPLAY WACH HALTEN (VERHINDERT BILDSCHIRMSPERRE & BT-ABBRUCH BEIM SPIELEN)
+// ============================================================================
+let screenWakeLock = null;
+
+async function keepScreenAwake() {
+    try {
+        if ('wakeLock' in navigator && !screenWakeLock) {
+            screenWakeLock = await navigator.wakeLock.request('screen');
+            console.log('Bildschirm-Wachhalter aktiv!');
+            screenWakeLock.addEventListener('release', () => {
+                screenWakeLock = null;
+            });
+        }
+    } catch (err) {
+        console.warn('WakeLock konnte nicht aktiviert werden:', err);
+    }
+}
+
+// Aktiviert den Wachhalter bei der ersten Berührung und erneuert ihn, falls man kurz die App wechselt
+document.addEventListener('click', keepScreenAwake);
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+        keepScreenAwake();
+    }
+});
 
 
 
