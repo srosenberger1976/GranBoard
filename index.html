@@ -597,6 +597,40 @@ body {
     transform: translateY(-4px);
 }
 
+/* Große, wuchtige Spielnamen in den Start-Karten */
+.game-card-btn span:first-of-type {
+    font-size: 34px !important;
+    line-height: 1.15 !important;
+    letter-spacing: 1px !important;
+}
+.game-card-btn span:last-of-type {
+    font-size: 15px !important;
+    margin-top: 10px !important;
+}
+
+/* Große, gut lesbare Buttons in allen Untermenüs (Split Score, X01, Cricket, Shanghai, High Flyer) */
+#menu-step-2 .section-box button {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    padding: 26px 15px !important;
+    letter-spacing: 1px !important;
+}
+
+/* Untertitel in den Options-Buttons (z. B. "13 Runden (12 bis D-Bull)") */
+#menu-step-2 .section-box button span {
+    font-size: 15px !important;
+    margin-top: 8px !important;
+    font-weight: normal !important;
+}
+
+/* Den großen blauen Button unten ("WEITER: SPIELER AUSWÄHLEN") ebenfalls vergrößern */
+#menu-step-2 > button.btn-primary,
+#menu-step-2 > button[onclick="openPlayerModal()"] {
+    font-size: 24px !important;
+    padding: 24px !important;
+}
+
+
 /* Tablet-Ansicht (2 Spalten nebeneinander) */
 @media (max-width: 950px) {
     .game-cards-grid {
@@ -794,37 +828,43 @@ body {
             
             <button type="button" class="game-card-btn" onclick="selectMainCategory('x01')" style="background: linear-gradient(135deg, rgba(0,240,255,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-cyan); color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(0,240,255,0.2); margin: 0;">
                 <i class="fas fa-bullseye" style="font-size: 36px; color: var(--accent-cyan); margin-bottom: 12px; display: block;"></i>
-                <span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-cyan);">X01 EINZEL</span>
+<span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-cyan);">X01<br>EINZEL</span>
+
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">301 • 501 • 701 • 1001</span>
             </button>
 
             <button type="button" class="game-card-btn" onclick="selectMainCategory('x01_teams')" style="background: linear-gradient(135deg, rgba(57,255,20,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-green); color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(57,255,20,0.2); margin: 0;">
                 <i class="fas fa-users" style="font-size: 36px; color: var(--accent-green); margin-bottom: 12px; display: block;"></i>
-                <span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-green);">X01 DOPPEL / TEAM</span>
+<span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-green);">X01 DOPPEL<br>& TEAM</span>
+
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Team-Modus mit Auscheck-Sperre</span>
             </button>
 
             <button type="button" class="game-card-btn" onclick="selectMainCategory('cricket')" style="background: linear-gradient(135deg, rgba(255,0,85,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #ff0055; color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,0,85,0.2); margin: 0;">
                 <i class="fas fa-crosshairs" style="font-size: 36px; color: #ff0055; margin-bottom: 12px; display: block;"></i>
-                <span style="font-size: 22px; font-weight: 900; display: block; color: #ff0055;">CRICKET</span>
+<span style="font-size: 22px; font-weight: 900; display: block; color: #ff0055;">CRICKET<br>& MAXI</span>
+
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Klassik (15-Bull) & Maxi (10-Bull)</span>
             </button>
 
             <button type="button" class="game-card-btn" onclick="selectMainCategory('split')" style="background: linear-gradient(135deg, rgba(255,170,0,0.15) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid var(--accent-gold); color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,170,0,0.2); margin: 0;">
                 <i class="fas fa-bolt" style="font-size: 36px; color: var(--accent-gold); margin-bottom: 12px; display: block;"></i>
-                <span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-gold);">SPLIT SCORE</span>
+<span style="font-size: 22px; font-weight: 900; display: block; color: var(--accent-gold);">SPLIT<br>SCORE</span>
+
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Ab 12 oder Ab 15 (Halbierung bei Fehlwurf)</span>
             </button>
 
             <button type="button" class="game-card-btn" onclick="selectMainCategory('shanghai')" style="background: linear-gradient(135deg, rgba(176,38,255,0.18) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #b026ff; color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(176,38,255,0.25); margin: 0;">
                 <i class="fas fa-crown" style="font-size: 36px; color: #b026ff; margin-bottom: 12px; display: block;"></i>
-                <span style="font-size: 22px; font-weight: 900; display: block; color: #b026ff;">SHANGHAI</span>
+<span style="font-size: 22px; font-weight: 900; display: block; color: #b026ff;">SHANGHAI<br>PRO</span>
+
                 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">1–7, 1–15 oder 1–20 (S+D+T = Sofortsieg!)</span>
             </button>
 
             <button type="button" class="game-card-btn" onclick="selectMainCategory('rugby')" style="background: linear-gradient(135deg, rgba(255,102,0,0.18) 0%, rgba(15,20,40,0.9) 100%); border: 2px solid #ff6600; color: #fff; border-radius: 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255,102,0,0.25); margin: 0;">
                 <i class="fas fa-football-ball" style="font-size: 36px; color: #ff6600; margin-bottom: 12px; display: block;"></i>
-                <span style="font-size: 22px; font-weight: 900; display: block; color: #ff6600;">HIGH FLYER</span>
+<span style="font-size: 22px; font-weight: 900; display: block; color: #ff6600;">HIGH<br>FLYER</span>
+
 <span style="font-size: 12px; color: #aaa; font-family: 'Rajdhani', sans-serif; margin-top: 5px; display: block;">Bull = Master-Dart klauen • Jedes Triple = 7 Pkt!</span>
 
             </button>
@@ -1164,20 +1204,18 @@ function closeHelpModal() { document.getElementById('help-modal').classList.remo
              <!-- Die Spieler werden hier automatisch geladen -->
          </div>
          
-         <div style="display: flex; gap: 20px; margin-top: 15px;">
-             <button type="button" onclick="addGuestPlayer()" style="background: rgba(255,170,0,0.15); border: 1px dashed var(--accent-gold); color: var(--accent-gold); font-weight: bold; margin: 0; padding: 12px; cursor: pointer; font-family: 'Orbitron';">
-                 <i class="fa-solid fa-user-plus"></i> GAST HINZUFÜGEN
-             </button>
+    <div style="display: flex; gap: 15px; margin-top: 15px;">
+        <button type="button" onclick="closePlayerModal(); backToStep1();" style="background: rgba(255, 51, 51, 0.15); border: 2px solid #ff3333; color: #ff5555; font-weight: bold; margin: 0; padding: 12px 20px; width: auto; flex-shrink: 0; cursor: pointer; font-family: 'Orbitron'; font-size: 15px; border-radius: 8px;">
+            <i class="fa-solid fa-arrow-left"></i> ZURÜCK
+        </button>
+        <button type="button" onclick="addGuestPlayer()" style="background: rgba(255,170,0,0.15); border: 1px dashed var(--accent-gold); color: var(--accent-gold); font-weight: bold; margin: 0; padding: 12px; cursor: pointer; font-family: 'Orbitron'; font-size: 15px; border-radius: 8px;">
+            <i class="fa-solid fa-user-plus"></i> GAST HINZUFÜGEN
+        </button>
+        <button id="btnStartGame" type="button" onclick="closePlayerModal(); initTrainingSession();" disabled style="background: linear-gradient(135deg, #990000 0%, #ff3333 100%); color: #fff; font-weight: bold; padding: 14px; cursor: not-allowed; opacity: 0.9; margin: 0; width: 100%; font-family: 'Orbitron'; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; border-radius: 8px; border: none;">
+            Spieler wählen
+        </button>
+    </div>
 
-            <button id="btnStartGame" type="button" onclick="closePlayerModal(); initTrainingSession();" disabled style="background: linear-gradient(135deg, #990000 0%, #ff3333 100%); color: #fff; font-weight: bold; padding: 14px; cursor: not-allowed; opacity: 0.9; margin: 0; width: 100%; font-family: 'Orbitron'; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; border-radius: 8px; border: none;">
-                Spieler wählen
-            </button>
-
-
-
-
-         </div>
-     </div>
  </div>
 
 
