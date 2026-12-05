@@ -929,25 +929,30 @@ body {
 
 
 /* ===================================================================== */
-/* 7. IN-GAME HUD AUTO-FIT FÜR ALLE 5 SPIELMODI (X01, CRICKET, ETC.)     */
+/* 7. IN-GAME HUD AUTO-FIT (SAUBER FÜR ALLE 5 MODI OHNE KONFLIKTE)        */
 /* ===================================================================== */
 
-/* 1. Gesamtes HUD exakt auf sichtbare Display-Fläche begrenzen */
+/* Grundgerüst auf exakt 100% sichtbare Höhe zwingen */
 .hud-overlay {
     height: 100dvh !important;
     max-height: 100dvh !important;
-    padding: clamp(6px, 1.4vh, 18px) clamp(10px, 2vw, 25px) !important;
+    padding: 8px 14px !important;
     box-sizing: border-box !important;
     overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
 }
 
 .hud-top {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
     height: 100% !important;
-    gap: clamp(4px, 0.8vh, 10px) !important;
+    gap: 6px !important;
 }
 
-/* Leeren Platzhalter unten im HUD ausblenden, damit er keine Höhe klaut */
-.hud-overlay > div:nth-child(2) {
+/* Leeren Platzhalter & ungenutzte Bottom-Leiste ausblenden */
+.hud-overlay > div:nth-child(2),
+#hud-players-rotation {
     display: none !important;
 }
 
@@ -965,67 +970,64 @@ body {
     height: 100% !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: space-between !important;
 }
 
 /* --------------------------------------------------------------------- */
-/* A) BANNER OBEN (X01, SPLIT SCORE, SHANGHAI, HIGH FLYER)               */
+/* 1. BANNER OBEN (NUR BEI X01, SPLIT, SHANGHAI, HIGH FLYER)             */
 /* --------------------------------------------------------------------- */
 
 /* X01 Überschrift */
 #cricket-rows-container > h3 {
-    font-size: clamp(16px, 3.6vh, 30px) !important;
-    margin: 0 0 clamp(4px, 1vh, 14px) 0 !important;
+    font-size: clamp(16px, 4vh, 28px) !important;
+    margin: 0 0 6px 0 !important;
     line-height: 1.1 !important;
     flex-shrink: 0 !important;
 }
 
-/* Banner-Box für Split Score, Shanghai & High Flyer (liegt als erstes div im Container) */
-#cricket-rows-container > div:first-child:not(:last-child) {
-    padding: clamp(5px, 1vh, 12px) 12px !important;
-    margin-bottom: clamp(5px, 1vh, 14px) !important;
+/* Banner-Kasten bei Split, Shanghai & High Flyer (nur wenn ein zweites Div folgt!) */
+#cricket-rows-container > div:first-child:not(:only-child) {
+    padding: 6px 12px !important;
+    margin-bottom: 6px !important;
     flex-shrink: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
 }
 
-/* Kleine Unterzeilen im Banner ("AKTUELLES RUNDENZIEL...", "SHANGHAI RUNDE...", "HIGH FLYER...") */
-#cricket-rows-container > div:first-child:not(:last-child) > span:first-child {
-    font-size: clamp(10px, 2vh, 16px) !important;
-    margin-bottom: 2px !important;
+#cricket-rows-container > div:first-child:not(:only-child) > span:first-child {
+    font-size: clamp(10px, 2.2vh, 15px) !important;
+    margin: 0 !important;
 }
 
-/* Große Ziel-Anzeige im Banner ("SINGLE 12", "7", "DU HAST DEN MASTER-DART!") */
-#cricket-rows-container > div:first-child:not(:last-child) > span:nth-child(2) {
-    font-size: clamp(18px, 4.5vh, 44px) !important;
+#cricket-rows-container > div:first-child:not(:only-child) > span:nth-child(2) {
+    font-size: clamp(16px, 4.5vh, 36px) !important;
     line-height: 1.1 !important;
     margin: 2px 0 !important;
 }
 
-/* Shanghai S / D / T Badges im Banner kompakt halten */
-#cricket-rows-container > div:first-child:not(:last-child) > div {
-    margin-top: 4px !important;
+/* Shanghai S/D/T Badges kompakt & nebeneinander */
+#cricket-rows-container > div:first-child:not(:only-child) > div {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
     gap: 8px !important;
-    font-size: clamp(10px, 1.8vh, 13px) !important;
+    margin-top: 3px !important;
 }
-#cricket-rows-container > div:first-child:not(:last-child) > div > span {
+
+#cricket-rows-container > div:first-child:not(:only-child) > div > span {
     padding: 2px 10px !important;
+    font-size: clamp(10px, 2vh, 13px) !important;
 }
 
 /* --------------------------------------------------------------------- */
-/* B) HAUPTBEREICH FÜR X01, SPLIT, SHANGHAI & HIGH FLYER (NICHT CRICKET)  */
+/* 2. SPIELFELD FÜR X01, SPLIT, SHANGHAI & HIGH FLYER                    */
 /* --------------------------------------------------------------------- */
 
-/* Das Layout-Div (kommt nach h3 oder dem Banner, ist also NICHT first-child) */
 #cricket-rows-container > div:not(:first-child) {
     flex: 1 1 auto !important;
     min-height: 0 !important;
-    height: auto !important;
-    gap: clamp(8px, 1.4vw, 20px) !important;
+    gap: clamp(8px, 1.5vw, 18px) !important;
     align-items: stretch !important;
-}
-
-/* Linke Spielerliste */
-#cricket-rows-container > div:not(:first-child) > div:first-child {
-    max-height: 100% !important;
 }
 
 /* Mittlere Hauptkarte (Punktzahl + Pfeile) */
@@ -1035,50 +1037,57 @@ body {
     min-height: 0 !important;
     min-width: 0 !important;
     flex: 1 1 auto !important;
-    padding: clamp(6px, 1.4vh, 18px) clamp(10px, 2vw, 22px) !important;
+    padding: 8px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
     justify-content: space-between !important;
 }
 
-/* Spielername in der Hauptkarte */
-#cricket-rows-container > div:not(:first-child) > div:nth-child(2) > div:first-child > div:last-child {
-    font-size: clamp(18px, 4.5vh, 48px) !important;
+/* Oberer Block (Name) und mittlerer Block (Punktzahl) nicht überdehnen */
+#cricket-rows-container > div:not(:first-child) > div:nth-child(2) > div:nth-child(1) {
+    flex: 0 1 auto !important;
+}
+#cricket-rows-container > div:not(:first-child) > div:nth-child(2) > div:nth-child(1) > div:last-child {
+    font-size: clamp(18px, 4.8vh, 44px) !important;
+    margin: 0 !important;
 }
 
-/* Riesen-Punktzahl ("501", "40", "0") */
+#cricket-rows-container > div:not(:first-child) > div:nth-child(2) > div:nth-child(2) {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+}
 #cricket-rows-container > div:not(:first-child) > div:nth-child(2) > div:nth-child(2) > div:first-child {
-    font-size: clamp(42px, 17vh, 150px) !important;
+    font-size: clamp(44px, 18vh, 140px) !important;
     line-height: 0.95 !important;
 }
-
-/* "RESTLICHE PUNKTE" Text */
 #cricket-rows-container > div:not(:first-child) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) {
     font-size: clamp(9px, 1.8vh, 14px) !important;
     margin-top: 2px !important;
 }
 
-/* Die 3 Pfeil-Slots + Runden-Box unten */
+/* Die 3 Pfeile + Runden-Box unten: Immer komplett sichtbar! */
 #cricket-rows-container > div:not(:first-child) > div:nth-child(2) > div:last-child {
-    margin-top: clamp(4px, 0.8vh, 12px) !important;
-    gap: clamp(5px, 1vw, 12px) !important;
+    margin-top: 4px !important;
+    gap: 6px !important;
     flex-shrink: 0 !important;
+    flex-wrap: nowrap !important;
 }
-
 #cricket-rows-container > div:not(:first-child) > div:nth-child(2) > div:last-child > div {
-    padding: clamp(4px, 0.9vh, 8px) clamp(6px, 1.1vw, 14px) !important;
-    min-width: clamp(60px, 9.5vw, 95px) !important;
-    font-size: clamp(11px, 2vh, 15px) !important;
+    padding: 4px 8px !important;
+    min-width: 0 !important;
+    font-size: clamp(11px, 2.2vh, 15px) !important;
 }
 
 /* Rechte Spielplan-Vorschau im Split-Score */
 #cricket-rows-container > div:not(:first-child) > div:nth-child(3) {
-    width: clamp(130px, 16vw, 210px) !important;
+    width: clamp(130px, 16vw, 200px) !important;
     flex-shrink: 0 !important;
     padding: 6px 8px !important;
     overflow-y: auto !important;
 }
 
 /* --------------------------------------------------------------------- */
-/* C) CRICKET & MAXI-CRICKET MATRIX (EINZIGES KIND-ELEMENT IM CONTAINER) */
+/* 3. CRICKET & MAXI-CRICKET MATRIX (STRENG GETRENNT ÜBER :only-child)   */
 /* --------------------------------------------------------------------- */
 
 #cricket-rows-container > div:only-child {
@@ -1086,40 +1095,62 @@ body {
     min-height: 0 !important;
     height: 100% !important;
     max-height: 100% !important;
-    padding: clamp(6px, 1.2vh, 14px) clamp(8px, 1.5vw, 16px) !important;
+    padding: 8px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
     justify-content: space-between !important;
 }
 
-/* Cricket Kopfzeile + ZUMACHEN-Leiste kompakt halten */
-#cricket-rows-container > div:only-child > div:nth-child(1),
-#cricket-rows-container > div:only-child > div:nth-child(2) {
-    margin-bottom: clamp(4px, 0.8vh, 8px) !important;
-    padding-bottom: clamp(4px, 0.8vh, 8px) !important;
+/* Cricket Kopfzeile ("KLASSIK CRICKET" links, die 3 Pfeile rechts in EINER Zeile!) */
+#cricket-rows-container > div:only-child > div:nth-child(1) {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    margin-bottom: 4px !important;
+    padding-bottom: 4px !important;
     flex-shrink: 0 !important;
 }
 
-/* Cricket Tabelle füllt exakt den verbleibenden Platz */
+/* Pfeile in der Cricket-Kopfzeile kompakt nebeneinander */
+#cricket-rows-container > div:only-child > div:nth-child(1) > div:last-child > div {
+    margin-top: 0 !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+}
+#cricket-rows-container > div:only-child > div:nth-child(1) > div:last-child > div > div {
+    padding: 3px 8px !important;
+    min-width: 0 !important;
+    font-size: clamp(10px, 2vh, 13px) !important;
+}
+
+/* ZUMACHEN-Zeile kompakt halten */
+#cricket-rows-container > div:only-child > div:nth-child(2) {
+    padding: 4px 10px !important;
+    margin-bottom: 4px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Cricket-Tabelle nimmt den gesamten verbleibenden Platz ein */
 #cricket-rows-container > div:only-child > div:nth-child(3) {
     flex: 1 1 auto !important;
     min-height: 0 !important;
+    overflow: hidden !important;
 }
 
 #cricket-rows-container > div:only-child table th,
 #cricket-rows-container > div:only-child table td {
-    padding-top: clamp(2px, 0.5vh, 6px) !important;
-    padding-bottom: clamp(2px, 0.5vh, 6px) !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
 }
 
-/* Farb-Legende unten im Cricket */
+/* Farb-Legende ganz unten im Cricket */
 #cricket-rows-container > div:only-child > div:last-child {
     margin-top: 4px !important;
-    font-size: clamp(10px, 1.6vh, 13px) !important;
+    font-size: clamp(9px, 1.8vh, 12px) !important;
     flex-shrink: 0 !important;
 }
-
-
-
-
 
 
 </style>
